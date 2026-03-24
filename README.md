@@ -8,11 +8,17 @@ This repository is being reset around a narrower and more defensible core:
 
 > **Constraint-aware generation and evaluation of polysaccharide-inspired candidates**.
 
-The immediate goal is **not** to claim biological discovery from incomplete simulation assets.
-The immediate goal is to build a reproducible computational pipeline, then write a paper whose
-claims exactly match what the code can regenerate.
+The central technical contribution is a **hierarchical-decoupling architecture** for structural mimicry. This method separates structural constraints (composition, branching) from semantic family features to improve the quality of generated polysaccharide-inspired structures.
 
-Here, “mimicry” is used in the narrow **structural/statistical** sense unless stronger evidence is added later.
+### Hierarchical-Decoupling Architecture
+
+The pipeline implements a multi-stage approach to structural mimicry:
+
+1.  **Structural Base Selection (Stage 2):** Calibrates hard structural constraints (composition, branch count).
+2.  **Hierarchical Refinement (Stage 3):** Introduces family-specific semantic features and motif-aware refinement.
+3.  **Constraint Decoupling (Stage 4):** Ablates individual hierarchies to quantify their contribution.
+
+See the [package guide](src/polymimic/README.md) for architectural details and the [scripts guide](scripts/README.md) for execution instructions.
 
 ## Source-of-truth planning doc
 
