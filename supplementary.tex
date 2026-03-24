@@ -23,7 +23,7 @@
 
 \section{Implementation Details}
 
-This supplementary document provides supporting details that deepen, but do not defend, the core claims in the main paper. The main paper already contains the decisive comparison and ablation evidence for the \textbf{hierarchical-decoupling architecture}; the materials here expand on benchmark construction, validator behavior, memorization auditing, and extended ablation interpretation.
+The main paper provides decisive evidence for the \textbf{hierarchical-decoupling architecture}; this document expands on benchmark construction, memorization auditing, and the staged rationale for decoupling.
 
 The project is implemented as a reproducible Python repository with script-generated artifacts for dataset preparation, baseline execution, Stage~2 tuning, Stage~3 proposed-method comparison, and Stage~4 ablation analysis. The canonical local workflow uses a project-scoped \texttt{uv} environment with \texttt{uv run pytest}, \texttt{uv run ruff check .}, and \texttt{uv run pyright} as the verification loop.
 
@@ -52,6 +52,12 @@ The benchmark design explicitly aims to reduce three common risks: duplicate inf
 \end{table}
 
 Table~\ref{tab:supp-dataset-summary} makes explicit that the benchmark is small enough to audit carefully, but large enough to support held-out family evaluation and multi-seed benchmarking. This scale is appropriate for the paper's claim: we are introducing a reproducible constraint-aware benchmark and case study, not claiming a foundation-scale glycan pretraining corpus.
+
+\section{Rationale for Hierarchical Decoupling}
+
+The transition to hierarchical decoupling was driven by the ``Mass Utility'' failure mode. Coupled generators often fail to satisfy composition constraints while maintaining structural control, suggesting that learning a joint distribution over composition and topology is suboptimal for polysaccharides.
+
+Decoupling into (1) composition prediction and (2) topology assembly isolates mass-relevant attributes from branching patterns. Main-paper ablations confirm this is a functional necessity for controllability. Supplementary sanity-audit values (Table~\ref{tab:supp-sanity}) further show that while structural control is improved, utility trade-offs remain, framing decoupling as a structural-control solution.
 
 \section{Validator Sanity Study}
 

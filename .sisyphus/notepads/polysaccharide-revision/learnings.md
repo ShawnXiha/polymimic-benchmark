@@ -139,3 +139,19 @@
 - Mass-aware constrained decoding fallback remains demoted to diagnostic/ablation status.
 - Verification: `./scripts/build_paper.sh` passed successfully.
 
+
+## Task 8: Hierarchical Decoupling Reframing
+- **Rationale**: The previous framing as a "generic constraint-aware generator" was too broad and didn't highlight the specific architectural solution to the "Mass Utility" failure mode.
+- **Changes**:
+    - Reframed  (Title, Abstract, Intro, Method) to lead with **hierarchical decoupling** (composition prediction $\rightarrow$ topology assembly).
+    - Positioned the mass-aware decoding fallback explicitly as a diagnostic ablation in both  and .
+    - Updated  to include a dedicated rationale section for the architectural shift.
+- **Outcome**: The manuscript now presents a clear, technically grounded story centered on solving the coupled-decoding bottleneck.
+
+## Task 8: Hierarchical Decoupling Reframing
+- **Rationale**: The previous framing as a "generic constraint-aware generator" was too broad and didn't highlight the specific architectural solution to the "Mass Utility" failure mode.
+- **Changes**:
+    - Reframed paper.tex (Title, Abstract, Intro, Method) to lead with hierarchical decoupling (composition prediction -> topology assembly).
+    - Positioned the mass-aware decoding fallback explicitly as a diagnostic ablation in both paper.tex and supplementary.tex.
+    - Updated supplementary.tex to include a dedicated rationale section for the architectural shift.
+- **Outcome**: The manuscript now presents a clear, technically grounded story centered on solving the coupled-decoding bottleneck.
