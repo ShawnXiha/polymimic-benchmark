@@ -8,12 +8,12 @@ This file records the figure assets currently stored under `figures/` and how th
 - **Role**: Main pipeline figure for the paper.
 - **Used in**: `paper.tex`, `aaai2026-paper.tex`, `iclr2026-paper.tex`.
 - **Caption draft**: *Overview of the hierarchical-decoupling polysaccharide-inspired generation framework. Starting from curated polysaccharide records, the pipeline builds canonical representations, predicts composition from family/context signals (Stage 1), assembles branching/motif topology conditioned on predicted composition (Stage 2), and evaluates outputs with validator- and benchmark-level checks. The decoupling is motivated by the Mass Utility failure of coupled one-stage generation.*
-- **Source**: Created in this repo from the validated project design in `paper-plan.md`, `figure-sketches.md`, and the implemented Stage 1--4 pipeline.
+- **Source**: Created in this repo from the validated project design in `planning/paper-story/paper-plan.md`, `planning/experiments/figure-sketches.md`, and the implemented Stage 1--4 pipeline. Root-level legacy copies are retained temporarily for compatibility.
 
 ### `figures/teaser-placeholder.tex`
 - **Role**: Optional teaser figure for title page / introduction / first-page narrative.
 - **Used in**: recommended for `iclr2026-paper.tex` or future camera-ready versions.
-- **Caption draft**: *Teaser view of the paper's central shift: tuned retrieval and reranking remain stable but fail on held-out family control, whereas explicit family-conditioned generation achieves strong controllability while preserving novelty and diversity.*
+- **Caption draft**: *Teaser view of the paper's central shift: tuned retrieval and reranking remain stable but fail on benchmarked target-family control, whereas explicit family-conditioned generation achieves strong controllability while preserving novelty and diversity. Any transfer/generalization interpretation should be phrased as bounded low-support-family transfer-stress, not full held-out-family evaluation.*
 - **Source**: Created in this repo from the validated Stage 2 vs. Stage 3 comparison results.
 
 ### `figures/failure-case-placeholder.tex`

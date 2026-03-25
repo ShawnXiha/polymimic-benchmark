@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""Tests for Stage 3 family-aware method behavior and artifact writing."""
+
 import pandas as pd
 from pathlib import Path
 
@@ -12,6 +14,8 @@ from polymimic.models.constraint_method import (
 
 
 def _build_train_records() -> pd.DataFrame:
+    """Create a minimal train split for family-aware generation tests."""
+
     return pd.DataFrame(
         [
             {
@@ -39,6 +43,8 @@ def _build_train_records() -> pd.DataFrame:
 
 
 def _build_query_records() -> pd.DataFrame:
+    """Create a query split whose family is absent from the train fixture."""
+
     return pd.DataFrame(
         [
             {
@@ -56,6 +62,8 @@ def _build_query_records() -> pd.DataFrame:
 
 
 def test_family_aware_generator_targets_query_family() -> None:
+    """The prototype generator should rewrite templates toward the query family."""
+
     generator = FamilyAwarePrototypeGenerator(_build_train_records(), seed=7)
     query = _build_query_records().iloc[0]
 
@@ -70,6 +78,8 @@ def test_family_aware_generator_targets_query_family() -> None:
 
 
 def test_family_representation_generator_builds_family_matching_record() -> None:
+    """The family-representation generator should preserve the target family."""
+
     generator = FamilyRepresentationGenerator(_build_train_records(), seed=7)
     query = _build_query_records().iloc[0]
 
@@ -87,6 +97,8 @@ def test_family_representation_generator_builds_family_matching_record() -> None
 
 
 def test_stage3_method_changes_family_target_metric(tmp_path: Path) -> None:
+    """Stage 3 artifacts should include stronger family-aware methods."""
+
     train_records = _build_train_records()
     query_records = _build_query_records()
 

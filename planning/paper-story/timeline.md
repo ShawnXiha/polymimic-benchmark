@@ -16,9 +16,9 @@ This timeline assumes the project is moving from a planning-heavy repository int
 
 ### Deliverables
 
-- `story-design.md` updated
-- `experiment-plan.md` updated
-- `figure-sketches.md` updated
+- `planning/paper-story/story-design.md` updated
+- `planning/experiments/experiment-plan.md` updated
+- `planning/experiments/figure-sketches.md` updated
 - `scripts/prepare_dataset.py` scaffold planned
 - Introduction outline drafted
 

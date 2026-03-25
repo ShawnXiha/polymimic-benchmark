@@ -4,9 +4,12 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+.mypy_cache/
 
 # Local editor / OS noise
 .DS_Store
+.opencode/
+.sisyphus/
 
 # LaTeX intermediate files
 *.aux
@@ -20,15 +23,18 @@ __pycache__/
 *.lot
 *.synctex.gz
 *.synctex.gz(busy)
+pdflatex*.fls
 
 # Temporary backup files
 *.bak
+*.bak*
 *.bak0
 *.bak1
 *.bak2
 *.bak3
 *.bak4
 *.bak5
+*.tmp
 
 # Tool-generated large intermediate outputs
 large_tool_results/

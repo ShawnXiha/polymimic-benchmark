@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""Baseline retrieval methods used by the staged benchmark pipeline."""
+
 import random
 
 import numpy as np
@@ -18,6 +20,8 @@ from .common import (
 
 
 class RuleBasedBaseline:
+    """Sample a family-matched training example when possible."""
+
     def __init__(self, train_records: pd.DataFrame, seed: int = 7) -> None:
         self.train_records = train_records.reset_index(drop=True)
         self.random = random.Random(seed)
@@ -38,6 +42,8 @@ class RuleBasedBaseline:
 
 
 class StringRetrievalBaseline:
+    """Retrieve by character n-gram similarity over canonical strings."""
+
     def __init__(self, train_records: pd.DataFrame) -> None:
         self.train_records = train_records.reset_index(drop=True)
         self.vectorizer = TfidfVectorizer(analyzer="char", ngram_range=(2, 5))
@@ -62,6 +68,8 @@ class StringRetrievalBaseline:
 
 
 class GraphRetrievalBaseline:
+    """Retrieve by simple numeric distance over derived structural features."""
+
     def __init__(self, train_records: pd.DataFrame) -> None:
         self.train_records = train_records.reset_index(drop=True)
         self.component_vocabulary = build_component_vocabulary(self.train_records)

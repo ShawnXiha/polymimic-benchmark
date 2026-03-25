@@ -54,10 +54,10 @@ This is the claim that must remain defensible even if downstream utility gains a
 
 | File | Purpose |
 |---|---|
-| `/story-design.md` | Narrative, rejection-risk thinking, module motivations |
-| `/experiment-plan.md` | Main comparison plan, ablations, utility case study |
-| `/figure-sketches.md` | Teaser and main figure concepts |
-| `/timeline.md` | 4-week code+paper planning schedule |
+| `/planning/paper-story/story-design.md` | Narrative, rejection-risk thinking, module motivations |
+| `/planning/experiments/experiment-plan.md` | Main comparison plan, ablations, utility case study |
+| `/planning/experiments/figure-sketches.md` | Teaser and main figure concepts |
+| `/planning/paper-story/timeline.md` | 4-week code+paper planning schedule |
 | `/reset-roadmap.md` | Project-level source of truth above paper scope |
 
 ---
@@ -84,3 +84,4 @@ The paper is considered ready only if:
 4. The baseline set spans rule-based, retrieval/post-hoc-filtered, graph-based, and string-based families.
 5. At least one utility metric is reported without overclaiming its meaning.
 6. The conclusion explicitly states the scope boundary of computational candidate generation.
+> Compatibility note: the preferred organized copy of this document now lives at `planning/paper-story/paper-plan.md`. This root-level file is retained temporarily to avoid breaking historical references.

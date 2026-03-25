@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""Benchmark orchestration for staged polysaccharide-mimicry experiments."""
+
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -30,6 +32,8 @@ from ..models.constraint_method import (
 
 @dataclass(frozen=True, slots=True)
 class BenchmarkConfig:
+    """Seed and feature-toggle settings shared across benchmark runs."""
+
     seed: int = 7
     use_branch: bool = True
     use_motif: bool = True
@@ -62,6 +66,8 @@ def _sanity_with_seed(sanity: pd.DataFrame, seed: int) -> pd.DataFrame:
 
 
 def aggregate_seed_summaries(seed_summary: pd.DataFrame) -> pd.DataFrame:
+    """Collapse per-seed summaries into mean/std/min/max stability tables."""
+
     columns = [
         "method",
         "metric",
@@ -118,6 +124,8 @@ def select_best_config(
     use_motif: bool,
     target_method: str = "constraint_aware",
 ) -> dict[str, object]:
+    """Build a lightweight best-configuration record for Stage 2 outputs."""
+
     method_rows = aggregate_summary[aggregate_summary["method"] == target_method]
     metric_lookup: dict[str, dict[str, float]] = {}
     for _, row in method_rows.iterrows():
@@ -159,6 +167,8 @@ def benchmark_methods(
     query_records: pd.DataFrame,
     config: BenchmarkConfig | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Run the baseline benchmark for one seed and one toggle configuration."""
+
     resolved_config = config or BenchmarkConfig()
     rule_model = RuleBasedBaseline(train_records, seed=resolved_config.seed)
     string_model = StringRetrievalBaseline(train_records)
@@ -177,6 +187,8 @@ def benchmark_methods(
         rule_prediction = rule_model.predict_one(query)
         string_prediction = string_model.predict_one(query)
         graph_prediction = graph_model.predict_one(query)
+        # The reranker only sees retrieval outputs; it does not inspect the full
+        # training pool directly at prediction time.
         reranked = reranker.rerank(
             query,
             aggregate_unique_candidates(
@@ -208,6 +220,8 @@ def benchmark_methods_multi_seed(
     use_motif: bool = True,
     reranker_weights: RerankerWeights | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Repeat the baseline benchmark across seeds and aggregate the outputs."""
+
     if not seeds:
         raise ValueError("seeds must contain at least one value")
     all_prediction_metrics: list[pd.DataFrame] = []
@@ -260,6 +274,8 @@ def run_stage3_method(
     use_branch: bool = True,
     use_motif: bool = True,
 ) -> dict[str, Path]:
+    """Write Stage 3 method outputs, including family-aware variants."""
+
     train_records = load_jsonl(train_path)
     query_records = load_jsonl(query_path)
     (
@@ -424,6 +440,8 @@ def run_stage4_ablation(
     use_branch: bool = True,
     use_motif: bool = True,
 ) -> dict[str, Path]:
+    """Write Stage 4 ablation outputs for family and branch conditioning."""
+
     train_records = load_jsonl(train_path)
     query_records = load_jsonl(query_path)
     (
@@ -629,12 +647,16 @@ def run_stage4_ablation(
 
 
 def load_jsonl(path: Path) -> pd.DataFrame:
+    """Load a JSONL artifact into a DataFrame."""
+
     return pd.read_json(path, lines=True)
 
 
 def run_benchmark(
     train_path: Path, query_path: Path, output_dir: Path
 ) -> tuple[Path, Path]:
+    """Run the Stage 1 benchmark and write the standard artifact bundle."""
+
     train_records = load_jsonl(train_path)
     query_records = load_jsonl(query_path)
     prediction_metrics, summary, _, _ = benchmark_methods(train_records, query_records)

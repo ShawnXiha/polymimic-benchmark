@@ -77,7 +77,7 @@
   ],
   "tracking_docs": [
     {
-      "path": "experiment-plan.md",
+      "path": "planning/experiments/experiment-plan.md",
       "role": "Experiment design and claim-to-evidence planning"
     },
     {

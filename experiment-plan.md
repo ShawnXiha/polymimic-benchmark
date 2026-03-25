@@ -219,3 +219,4 @@ The experiment pipeline should eventually produce:
 For every main comparison, run multiple random seeds and report basic variance. The paper must not rely on a single lucky run.
 
 If any of these cannot be generated reproducibly from scripts, they should not become central paper evidence.
+> Compatibility note: the preferred organized copy of this document now lives at `planning/experiments/experiment-plan.md`. This root-level file is retained temporarily to avoid breaking historical references.

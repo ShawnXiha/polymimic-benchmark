@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""Tests for Stage 4 ablation variants and their expected behavior changes."""
+
 from pathlib import Path
 
 import pandas as pd
@@ -13,6 +15,8 @@ from polymimic.models.constraint_method import (
 
 
 def _build_train_records() -> pd.DataFrame:
+    """Create a train split with enough variation for ablation comparisons."""
+
     return pd.DataFrame(
         [
             {
@@ -50,6 +54,8 @@ def _build_train_records() -> pd.DataFrame:
 
 
 def _build_query_records() -> pd.DataFrame:
+    """Create a query split that exercises family, branch, and mass controls."""
+
     return pd.DataFrame(
         [
             {
@@ -67,6 +73,8 @@ def _build_query_records() -> pd.DataFrame:
 
 
 def test_no_family_ablation_changes_family_target() -> None:
+    """Disabling family conditioning should change the produced family label."""
+
     train_records = _build_train_records()
     query = _build_query_records().iloc[0]
 
@@ -94,6 +102,8 @@ def test_no_family_ablation_changes_family_target() -> None:
 
 
 def test_no_branch_ablation_changes_rendered_branch_count() -> None:
+    """Disabling branch conditioning should change rendered branch count."""
+
     train_records = _build_train_records()
     query = _build_query_records().iloc[0].copy()
     query["branch_count"] = 2
@@ -122,6 +132,8 @@ def test_no_branch_ablation_changes_rendered_branch_count() -> None:
 
 
 def test_mass_query_ablation_uses_query_mass() -> None:
+    """The diagnostic mass-query variant should copy the query-side mass."""
+
     train_records = _build_train_records()
     query = _build_query_records().iloc[0]
 
@@ -149,6 +161,8 @@ def test_mass_query_ablation_uses_query_mass() -> None:
 
 
 def test_stage4_ablation_runner_writes_comparison_artifacts(tmp_path: Path) -> None:
+    """The ablation runner should emit the expected output bundle."""
+
     train_records = _build_train_records()
     query_records = _build_query_records()
 

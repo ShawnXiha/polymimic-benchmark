@@ -119,7 +119,7 @@ This rebuilds the processed files under `data/processed/`.
 - Structural feature extraction: `src/polymimic/data/constraints.py`
 - Benchmarking and aggregation: `src/polymimic/eval/benchmark.py`
 - Metric definitions: `src/polymimic/eval/metrics.py`
-- Experiment plan: `experiment-plan.md`
+- Experiment plan: `planning/experiments/experiment-plan.md` (root-level legacy copy retained temporarily for compatibility)
 - Experiment tracker: `experiments/pipeline-tracker.md`
 
 ## Results coverage / 结果覆盖范围

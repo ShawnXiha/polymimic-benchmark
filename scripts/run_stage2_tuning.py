@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""CLI entry point for Stage 2 reranker tuning."""
+
 import argparse
 import itertools
 import json
@@ -19,6 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _parse_float_list(value: str) -> list[float]:
+    """Parse a comma-separated float list from the command line."""
+
     values = [item.strip() for item in value.split(",") if item.strip()]
     if not values:
         raise ValueError("Expected at least one numeric value")
@@ -26,6 +30,8 @@ def _parse_float_list(value: str) -> list[float]:
 
 
 def _parse_int_list(value: str) -> list[int]:
+    """Parse a comma-separated integer seed list from the command line."""
+
     values = [item.strip() for item in value.split(",") if item.strip()]
     if not values:
         raise ValueError("Expected at least one integer seed")
@@ -39,6 +45,8 @@ def _weight_grid(
     motif_weights: list[float],
     retrieval_weights: list[float],
 ) -> list[RerankerWeights]:
+    """Expand CLI-provided weight ranges into a tuning grid."""
+
     grid: list[RerankerWeights] = []
     for component, family, branch, motif, retrieval in itertools.product(
         component_weights,
@@ -60,6 +68,8 @@ def _weight_grid(
 
 
 def main() -> None:
+    """Run the Stage 2 parameter sweep and persist the best configuration."""
+
     parser = argparse.ArgumentParser(
         description="Run Stage 2 reranker tuning with multi-seed benchmarks"
     )

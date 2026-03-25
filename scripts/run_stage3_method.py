@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""CLI entry point for Stage 3 family-aware method evaluation."""
+
 import argparse
 import json
 from pathlib import Path
@@ -12,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _load_stage2_weights(path: Path) -> RerankerWeights:
+    """Load the tuned reranker weights produced by Stage 2."""
+
     payload = json.loads(path.read_text(encoding="utf-8"))
     weights = payload.get("reranker_weights", {})
     return RerankerWeights(
@@ -24,6 +28,8 @@ def _load_stage2_weights(path: Path) -> RerankerWeights:
 
 
 def _parse_int_list(value: str) -> list[int]:
+    """Parse a comma-separated integer seed list from the command line."""
+
     values = [item.strip() for item in value.split(",") if item.strip()]
     if not values:
         raise ValueError("Expected at least one integer seed")
@@ -31,6 +37,8 @@ def _parse_int_list(value: str) -> list[int]:
 
 
 def main() -> None:
+    """Run the Stage 3 method with the selected Stage 2 reranker weights."""
+
     parser = argparse.ArgumentParser(
         description="Run Stage 3 family-aware proposed method evaluation"
     )

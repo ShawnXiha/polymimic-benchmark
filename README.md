@@ -22,6 +22,11 @@ See the [package guide](src/polymimic/README.md) for architectural details and t
 
 ## Source-of-truth planning doc
 
+- `CODEBASE_GUIDE.md` - code-first map of the repository, data flow, and module ownership
+- `REPO_ASSET_GUIDE.md` - root-level guide for active assets, archival notes, and generated files
+- `ROOT_ARCHIVE_PLAN.md` - staged archive plan for historical planning documents at the repository root
+- `REORG_STATUS.md` - current reorganization status, including what has already moved or been deleted
+
 - [`reset-roadmap.md`](./reset-roadmap.md) — new master roadmap for repo, paper, experiments, and next actions
 
 ## Existing materials
@@ -164,7 +169,7 @@ Placeholder figure assets live under `figures/`:
 
 ### File sources
 
-- The placeholder figure `.tex` files were created in this repo from the validated experiment/story artifacts (`paper-plan.md`, `figure-sketches.md`, `experiments/pipeline-tracker.md`, `memory/experiment-memory.md`).
+- The placeholder figure `.tex` files were created in this repo from the validated experiment/story artifacts (`planning/paper-story/paper-plan.md`, `planning/experiments/figure-sketches.md`, `experiments/pipeline-tracker.md`, `memory/experiment-memory.md`).
 - `references.bib` was generated from external literature lookup and then used as the source of truth for manuscript citations.
 - `iclr2026-paper.tex` uses the external ICLR venue files listed above via the build script, rather than copying them into this repo.
 

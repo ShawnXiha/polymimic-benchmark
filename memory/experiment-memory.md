@@ -1,7 +1,7 @@
 # Experimentation Memory
 
-Last Updated: 2026-03-24
-Total Cycles: 6
+Last Updated: 2026-03-25
+Total Cycles: 7
 
 ## Data Processing Strategies
 
@@ -30,6 +30,86 @@ Total Cycles: 6
   - Reuse trigger: Leading with architectural decoupling often provides a stronger paper story than incremental parameter optimization on a single-stage model.
 
 ## Debugging Strategies
+
+- **2026-03-25 - Add a single-page reorganization snapshot once cleanup gets multi-stage**
+  - Strategy: When a repo cleanup introduces multiple guides, audits, and path maps, add one concise status file that states what has already moved, what was deleted, and what is still intentionally retained.
+  - Why it worked: It reduced navigation overhead and made the current state understandable without reconstructing the cleanup history from several documents.
+  - Reuse trigger: Any staged repository reorganization that spans multiple sessions should end with a one-page status summary.
+
+- **2026-03-25 - Delete the second batch only after active references and internal links are migrated**
+  - Strategy: For compatibility copies that still contain old local links, migrate those internal references first, then run the deletion pass.
+  - Why it worked: It prevented dangling links in the last surviving root-level historical files and kept the new `planning/` structure self-consistent.
+  - Reuse trigger: Before deleting any legacy document copy, make sure its remaining sibling documents no longer rely on the old relative-path structure.
+
+- **2026-03-25 - Start real deletion with files that are only referenced by audit docs**
+  - Strategy: In the first deletion pass, remove only compatibility copies whose remaining references are limited to audit and migration documents.
+  - Why it worked: It validated that real cleanup can proceed without destabilizing active project paths.
+  - Reuse trigger: When transitioning from copy-first migration to actual deletion, begin with the files that have the shallowest remaining dependency surface.
+
+- **2026-03-25 - Write a deletion audit before removing compatibility files**
+  - Strategy: After a copy-first migration, explicitly classify each legacy file as keep, blocked, or delete-candidate before deleting anything.
+  - Why it worked: It prevented over-eager cleanup by separating historical-but-still-referenced files from genuinely stale compatibility copies.
+  - Reuse trigger: Any staged file migration with temporary duplicates should add a deletion audit before the first real removal.
+
+- **2026-03-25 - Put redirect notes into legacy documents during gradual reorganization**
+  - Strategy: When legacy root-level documents must remain temporarily, add a short compatibility note at the top pointing readers to the preferred new location.
+  - Why it worked: It changed user behavior immediately without requiring deletion of the old path, and it lowered the chance that contributors continue editing the wrong copy.
+  - Reuse trigger: In any staged documentation reorganization where duplicate files must coexist for a while, add redirect notes to the legacy entry points early.
+
+- **2026-03-25 - Add an explicit legacy-path map before deleting compatibility copies**
+  - Strategy: Once a copy-first migration begins, maintain a small map from old paths to preferred new paths and require it in the deletion checklist.
+  - Why it worked: It reduced ambiguity about which archived copy is canonical and made later cleanup steps easier to automate or review.
+  - Reuse trigger: Any staged repo reorganization with temporary duplicate files should include a path map before the final deletion pass.
+
+- **2026-03-25 - Migrate human-facing references before deleting legacy paths**
+  - Strategy: After creating compatibility copies in a new archive structure, update the main human-facing guides first and leave machine-facing or skill-facing references for a later pass.
+  - Why it worked: It shifted contributor behavior toward the new structure without risking breakage in paths that may still be consumed by scripts, artifact indexes, or external skills.
+  - Reuse trigger: When reorganizing a repo incrementally, retarget the README-level docs first, then clean up machine-facing references only after validating they are safe to change.
+
+- **2026-03-25 - Use compatibility copies when file moves are blocked or path-sensitive**
+  - Strategy: If direct file moves are risky or blocked by the environment, create organized copies in the target directory first, document them as the preferred location, and keep original paths temporarily as compatibility shims.
+  - Why it worked: It improved navigability immediately without breaking manuscript references, skill instructions, or fixed-path habits.
+  - Reuse trigger: When a repo needs structure cleanup but direct renames are either blocked or high-risk, do a copy-first migration and defer deletion until references are updated.
+
+- **2026-03-25 - Use archive plans before physical moves in path-sensitive research repos**
+  - Strategy: When a repository has many root-level planning files but active scripts and papers still depend on stable paths, write a staged archive plan and asset guide before moving anything.
+  - Why it worked: It reduced navigational clutter immediately while avoiding accidental breakage of manuscript links, build defaults, or contributor habits.
+  - Reuse trigger: If a repo needs cleanup but still has active fixed-path workflows, document the future grouping first and move files only in controlled batches later.
+
+- **2026-03-25 - Separate root-level active assets from archival material with documentation first**
+  - Strategy: When a research repo accumulates code, manuscripts, planning notes, and generated artifacts in the same root, add an asset guide before attempting risky file moves or renames.
+  - Why it worked: It made the repository navigable without breaking existing manuscript paths, script defaults, or historical references.
+  - Reuse trigger: If the root directory becomes crowded but the project still depends on many fixed file paths, document the categories first and postpone physical moves until the interfaces are stable.
+
+- **2026-03-25 - Keep processed-record schemas explicit and stable across source types**
+  - Strategy: When a pipeline accepts both rich archives and lightweight tabular fallbacks, materialize the same downstream columns with explicit defaults instead of returning source-dependent schemas.
+  - Why it worked: It removed ambiguity from `prepare_dataset.py`, made the code easier to reason about, and reduced the chance of downstream benchmark code failing only on non-primary data sources.
+  - Reuse trigger: Any ingestion path with multiple source adapters should publish one stable record contract and fill missing optional metadata intentionally.
+
+- **2026-03-25 - Mirror data flow in documentation, not just directory names**
+  - Strategy: Document the repository at three levels: top-level repo flow, script-to-module mapping, and package-level record contract.
+  - Why it worked: New contributors can now follow the code in execution order instead of reverse-engineering the architecture from file names and manuscript terminology.
+  - Reuse trigger: If a research repo mixes code, artifacts, and paper assets, add separate docs for project flow, script orchestration, and package internals rather than relying on one generic README.
+
+- **2026-03-25 - Keep venue wrappers synchronized with the manuscript, not with stale framing**
+  - Strategy: After each major manuscript revision, re-check every journal-specific title, abstract, and cover letter against the current paper scope and benchmark wording.
+  - Why it worked: It caught stale phrasing such as `held-out benchmark` in a wrapper abstract even after the main manuscript had already been corrected.
+  - Reuse trigger: Any project with multiple submission wrappers should include a final wrapper-sync pass before deciding the target venue.
+
+- **2026-03-25 - Make the task interface explicit in benchmark papers**
+  - Strategy: State exactly what the model receives at inference time, what it must generate, and how each headline metric maps to that interface.
+  - Why it worked: It reduced reviewer attack surface around conditional generation fairness, target-family control interpretation, and whether the task is retrieval, reconstruction, or true conditioned generation.
+  - Reuse trigger: Any time a paper mixes conditioning signals, generation, and anti-memorization audits, add a dedicated task-interface paragraph in either the main paper or supplement.
+
+- **2026-03-25 - Quantify long-tail benchmark structure explicitly**
+  - Strategy: Add a compact family-balance summary when transfer-stress claims depend on rare-family slices.
+  - Why it worked: It turns an implicit long-tail assumption into an explicit benchmark property and makes low-support-family analyses look motivated rather than post-hoc.
+  - Reuse trigger: If a benchmark uses rare-class or rare-family slices for robustness claims, report the count of affected groups directly in the paper or supplement.
+
+- **2026-03-25 - Claim-to-artifact audit before submission**
+  - Strategy: Align every manuscript statement and table with the exact released artifact scope, especially for transfer/generalization claims and any diagnostic variant that uses privileged information.
+  - Why it worked: It exposed two presentation-level risks early: overstating low-support-family slices as held-out-family evaluation, and visually mixing incomparable literature metrics into the main benchmark table.
+  - Reuse trigger: Before submission, audit each headline claim against the concrete JSON/JSONL artifact that supports it and downgrade wording whenever the artifact is narrower than the convenient summary phrase.
 
 - **2026-03-24 — Branch-sensitive metrics for topological blind spots**
   - Strategy: Add explicit topological metrics (like `branch_accuracy`) separate from token-based composition metrics.

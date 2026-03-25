@@ -5,7 +5,7 @@
 - **Project**: Constraint-Aware Polysaccharide-Inspired Generation
 - **Research Question**: Can a reproducible benchmark plus explicit structural constraints improve validity and target-family controllability for polysaccharide-inspired candidate generation relative to simpler baselines?
 - **Start Date**: 2026-03-21
-- **Source**: `/reset-roadmap.md`, `/paper-plan.md`, `/experiment-plan.md`
+- **Source**: `/reset-roadmap.md`, `/planning/paper-story/paper-plan.md`, `/planning/experiments/experiment-plan.md`
 
 ## Pipeline Status
 

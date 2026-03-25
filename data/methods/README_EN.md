@@ -77,5 +77,5 @@ The analysis computes metrics including:
 
 ## High-level planning references
 
-- `experiment-plan.md`
+- `planning/experiments/experiment-plan.md`
 - `experiments/pipeline-tracker.md`

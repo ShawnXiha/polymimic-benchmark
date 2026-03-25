@@ -2,6 +2,8 @@
 
 This package contains the Python implementation for the reproducible polysaccharide-inspired generation pipeline.
 
+For repository-level execution flow and file ownership, pair this guide with `CODEBASE_GUIDE.md`.
+
 ## Subpackages
 
 | Path | Role |

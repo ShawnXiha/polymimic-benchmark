@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""Tests for Stage 2 reranker tuning and summary behavior."""
+
 import pandas as pd
 
 from polymimic.eval.benchmark import benchmark_methods_multi_seed, select_best_config
@@ -8,6 +10,8 @@ from polymimic.models.constraint_method import ConstraintAwareReranker, Reranker
 
 
 def _build_train_records() -> pd.DataFrame:
+    """Create a tiny train split with enough variation for reranker tests."""
+
     return pd.DataFrame(
         [
             {
@@ -45,6 +49,8 @@ def _build_train_records() -> pd.DataFrame:
 
 
 def _build_query_records() -> pd.DataFrame:
+    """Create a tiny query split aligned to the train fixture above."""
+
     return pd.DataFrame(
         [
             {
@@ -72,6 +78,8 @@ def _build_query_records() -> pd.DataFrame:
 
 
 def test_constraint_aware_reranker_uses_configurable_weights() -> None:
+    """Changing the weight profile should change the selected candidate."""
+
     train_records = _build_train_records()
     query = pd.Series(
         {
@@ -119,6 +127,8 @@ def test_constraint_aware_reranker_uses_configurable_weights() -> None:
 
 
 def test_multi_seed_benchmark_outputs_family_and_sanity_reports() -> None:
+    """Stage 2 benchmarking should emit the extra summary reports it relies on."""
+
     train_records = _build_train_records()
     query_records = _build_query_records()
 
@@ -150,6 +160,8 @@ def test_multi_seed_benchmark_outputs_family_and_sanity_reports() -> None:
 
 
 def test_select_best_config_returns_weighted_objective_payload() -> None:
+    """The Stage 2 selector should return a self-contained config payload."""
+
     aggregate_summary = pd.DataFrame(
         [
             {

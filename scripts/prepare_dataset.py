@@ -18,9 +18,27 @@ from polymimic.data.paths import DEFAULT_GLYCOSHAPE_DIR, DataPaths
 
 
 ROOT = Path(__file__).resolve().parents[1]
+EXPECTED_RECORD_COLUMNS = [
+    "record_id",
+    "source_path",
+    "raw_glycan",
+    "canonical_glycan",
+    "family",
+    "components",
+    "tokens",
+    "composition",
+    "branch_count",
+    "length",
+    "mass",
+    "entropy",
+    "cluster_count",
+    "motifs",
+]
 
 
 def choose_glycan_column(frame: pd.DataFrame) -> str | None:
+    """Return the first plausible glycan-bearing column name."""
+
     lowered = {column.lower(): column for column in frame.columns}
     for candidate in GLYCAN_COLUMN_CANDIDATES:
         if candidate in lowered:
@@ -29,6 +47,8 @@ def choose_glycan_column(frame: pd.DataFrame) -> str | None:
 
 
 def load_table(path: Path) -> pd.DataFrame:
+    """Load a tabular source using a suffix-based parser choice."""
+
     suffix = path.suffix.lower()
     if suffix == ".csv":
         return pd.read_csv(path)
@@ -42,6 +62,8 @@ def load_table(path: Path) -> pd.DataFrame:
 
 
 def build_records_dataframe_from_tables(source_dir: Path) -> pd.DataFrame:
+    """Build the processed-record schema from generic tabular glycan sources."""
+
     from polymimic.data.constraints import (
         infer_branch_count,
         infer_composition,
@@ -61,19 +83,7 @@ def build_records_dataframe_from_tables(source_dir: Path) -> pd.DataFrame:
         subset["source_path"] = str(source_path)
         frames.append(subset)
     if not frames:
-        return pd.DataFrame(
-            columns=[
-                "record_id",
-                "source_path",
-                "raw_glycan",
-                "canonical_glycan",
-                "family",
-                "tokens",
-                "composition",
-                "branch_count",
-                "length",
-            ]
-        )
+        return pd.DataFrame(columns=EXPECTED_RECORD_COLUMNS)
     combined = pd.concat(frames, ignore_index=True)
     combined = combined.dropna(subset=["raw_glycan"]).copy()
     combined["raw_glycan"] = combined["raw_glycan"].astype(str)
@@ -86,27 +96,20 @@ def build_records_dataframe_from_tables(source_dir: Path) -> pd.DataFrame:
         lambda tokens: infer_family(tokens, None)
     )
     combined["record_id"] = [f"glycan_{idx:06d}" for idx in range(len(combined))]
-    return combined[
-        [
-            "record_id",
-            "source_path",
-            "raw_glycan",
-            "canonical_glycan",
-            "family",
-            "components",
-            "tokens",
-            "composition",
-            "branch_count",
-            "length",
-            "mass",
-            "entropy",
-            "cluster_count",
-            "motifs",
-        ]
-    ]
+    # Tabular fallback sources often lack the richer metadata carried by
+    # GlycoShape archives, so we materialize explicit defaults to keep the
+    # downstream record schema stable.
+    combined["components"] = combined["composition"].map(dict)
+    combined["mass"] = 0.0
+    combined["entropy"] = 0.0
+    combined["cluster_count"] = 0
+    combined["motifs"] = [[] for _ in range(len(combined))]
+    return combined[EXPECTED_RECORD_COLUMNS]
 
 
 def build_records_dataframe(source_dir: Path) -> pd.DataFrame:
+    """Prefer GlycoShape archives and fall back to generic tabular sources."""
+
     archives = discover_glycoshape_archives(source_dir)
     if archives:
         records = build_glycoshape_records_dataframe(source_dir)
@@ -118,6 +121,8 @@ def build_records_dataframe(source_dir: Path) -> pd.DataFrame:
 def split_by_family(
     records: pd.DataFrame,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Create coarse family-based train/validation/test splits."""
+
     families = sorted(records["family"].fillna("unknown").unique())
     test_families = set(families[::5])
     validation_families = set(families[1::5]) - test_families
@@ -137,6 +142,8 @@ def split_by_family(
 
 
 def main() -> None:
+    """Build processed dataset files and dataset-level metadata."""
+
     parser = argparse.ArgumentParser(
         description="Prepare polysaccharide-inspired dataset from raw sources"
     )

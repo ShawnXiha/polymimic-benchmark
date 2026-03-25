@@ -2,6 +2,9 @@
 
 ## Overview
 
+For a code-first reading path, see `CODEBASE_GUIDE.md`.
+For root-level asset triage, see `REPO_ASSET_GUIDE.md`.
+
 This repository packages a narrow computational claim:
 
 > **Constraint-aware generation and evaluation of polysaccharide-inspired candidates**
@@ -94,7 +97,7 @@ AAAI build is optional and requires local AAAI style files in the repo root.
 
 ### Provenance references
 
-- experiment design: `experiment-plan.md`
+- experiment design: `planning/experiments/experiment-plan.md`
 - execution summary: `experiments/pipeline-tracker.md`
 - publisher-ready data package: `data/README.md`
 

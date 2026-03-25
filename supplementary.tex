@@ -40,7 +40,8 @@ The benchmark design aims to reduce three risks: duplicate inflation, family lea
 	\centering
 	\caption{Dataset summary for the curated GlycoShape-derived benchmark used in the main paper.}
 	\label{tab:supp-dataset-summary}
-	\begin{tabular}{lc}
+	\small
+	\begin{tabular}{p{0.46\linewidth}p{0.36\linewidth}}
 		\toprule
 		Field                    & Value                                                  \\
 		\midrule
@@ -54,15 +55,36 @@ The benchmark design aims to reduce three risks: duplicate inflation, family lea
 	\end{tabular}
 \end{table}
 
-Table~\ref{tab:supp-dataset-summary} shows that the benchmark is small enough to audit carefully, but large enough to support held-out family evaluation and multi-seed benchmarking. This scale is appropriate for the paper's claim: we are introducing a reproducible constraint-aware benchmark and case study.
+Table~\ref{tab:supp-dataset-summary} shows that the benchmark is small enough to audit carefully, but large enough to support multi-seed benchmarking and bounded low-support-family transfer-stress analysis. This scale is appropriate for the paper's claim: we are introducing a reproducible constraint-aware benchmark and case study.
 
-The split protocol is sample-level, script-generated, and fixed across all reported methods. The low-support-family summaries reported in the main paper come from a canonical artifact derived from 	exttt{family\_control\_stage4.jsonl}: one slice with 	exttt{n\_queries} $\leq 2$ and one slice with 	exttt{n\_queries} $\leq 5$. These slices are reported as transfer-stress summaries rather than as a full held-out-family retraining protocol.
+The split protocol is sample-level, script-generated, and fixed across all reported methods. The low-support-family summaries reported in the main paper come from a canonical artifact derived from \texttt{family\_control\_stage4.jsonl}: one slice with \texttt{n\_queries} $\leq 2$ and one slice with \texttt{n\_queries} $\leq 5$. These slices are reported as transfer-stress summaries rather than as a full held-out-family retraining protocol.
+
+\begin{table}[t]
+	\centering
+	\caption{Compact family-frequency characterization of the benchmark. This long-tailed structure motivates the low-support-family transfer-stress summaries used in the main paper.}
+	\label{tab:supp-family-balance}
+	\begin{tabular}{lc}
+		\toprule
+		Field                                      & Value \\
+		\midrule
+		Unique families                           & 190   \\
+		Families with \texttt{n\_queries} $\leq 2$ & 63    \\
+		Families with \texttt{n\_queries} $\leq 5$ & 81    \\
+		\bottomrule
+	\end{tabular}
+\end{table}
 
 \section{Rationale for Hierarchical Decoupling}
 
 The transition to hierarchical decoupling was driven by the ``Mass Utility'' failure mode. Coupled generators often fail to satisfy composition constraints while maintaining structural control, suggesting that learning a joint distribution over composition and topology is suboptimal for polysaccharides.
 
 Decoupling into (1) composition prediction and (2) topology assembly isolates mass-relevant attributes from branching patterns. Main-paper ablations confirm this is a functional necessity for controllability. Supplementary sanity-audit values (Table~\ref{tab:supp-sanity}) further show that while structural control is improved, utility trade-offs remain, framing decoupling as a structural-control solution.
+
+\section{Task Interface Clarification}
+
+The benchmark task is \emph{conditional candidate generation}. For each held-out query record, the model is given the structural conditioning fields stored in the canonical JSONL representation: family label, composition-derived components, branch count, length, mass, and motif annotations. The model must then generate a new candidate structure that satisfies those cues without replaying the original query entry.
+
+This distinction matters for interpreting the metrics. \textit{Target-family controllability} evaluates whether the generated candidate lands in the requested family. \textit{Constraint satisfaction} evaluates agreement with the benchmark's requested structural cues. \textit{Novelty}, self-retrieval, and overlap-audit metrics ensure that high control is not achieved by simply returning the query or replaying the training library.
 
 \section{Validator Sanity Study}
 
@@ -72,7 +94,8 @@ The validation and audit pipeline records duplicate rate, self-retrieval rate, f
 	\centering
 	\caption{Representative sanity-audit values from the Stage~4 pipeline. Higher is better for branch accuracy; lower is better for duplicate rate and high-mass-error rate.}
 	\label{tab:supp-sanity}
-	\begin{tabular}{lccc}
+	\scriptsize
+	\begin{tabular}{p{0.40\linewidth}ccc}
 		\toprule
 		Method                                      & Duplicate Rate & Branch Accuracy & High Mass Error Rate \\
 		\midrule
@@ -107,7 +130,7 @@ This shows that a flat ablation is not always negative evidence against a compon
 
 \section{Failure Case Analysis}
 
-The main paper notes that \method\ still exhibits weak bounded utility on the mass-based secondary metric. The contrast between \method\ and the diagnostic \texttt{family\_representation\_mass\_query} variant is revealing. The diagnostic variant reaches mass utility $1.0$ while leaving structural metrics unchanged. This means the method's structural control is not fundamentally incompatible with better utility calibration; instead, the current bottleneck lies in how candidate mass is assigned and evaluated. The low-support-family summaries in \texttt{results/stage4\_ablation/ood\_fewshot\_summary.json} should therefore be read as bounded transfer-stress evidence, not as a claim of universal held-out-family generalization.
+The main paper notes that \method\ still exhibits weak bounded utility on the mass-based secondary metric. The contrast between \method\ and the diagnostic \texttt{family\_representation\_mass\_query} variant is revealing. The diagnostic variant reaches mass utility $1.0$ while leaving structural metrics unchanged. This means the method's structural control is not fundamentally incompatible with better utility calibration; instead, the current bottleneck lies in how candidate mass is assigned and evaluated. The low-support-family summaries in \texttt{ood\_fewshot\_summary.json} should therefore be read as bounded transfer-stress evidence, not as a claim of universal held-out-family generalization.
 
 \begin{figure}[t]
 	\centering
@@ -122,11 +145,12 @@ The main paper notes that \method\ still exhibits weak bounded utility on the ma
 	\centering
 	\caption{Positioning summary. The benchmark sits between glycan prediction benchmarks and open-ended polymer generation systems.}
 	\label{tab:supp-positioning}
-	\begin{tabular}{p{0.25\linewidth}p{0.3\linewidth}p{0.32\linewidth}}
+	\scriptsize
+	\begin{tabular}{p{0.22\linewidth}p{0.28\linewidth}p{0.36\linewidth}}
 		\toprule
 		Prior direction                      & Common emphasis                                     & Gap addressed here                                                                 \\
 		\midrule
-		Glycan ML benchmarks                 & Representation learning, prediction, classification & Lacks controllable generation benchmark with held-out family control               \\
+		Glycan ML benchmarks                 & Representation learning, prediction, classification & Lacks controllable generation benchmark with bounded transfer-stress reporting     \\
 		Small-molecule generation benchmarks & Validity, novelty, distributional similarity        & Does not target branched polysaccharide-specific topology and family signals       \\
 		Polymer generation pipelines         & Repeat-unit design, polymer property optimization   & Does not provide reproducible polysaccharide-inspired family-conditioned benchmark \\
 		\bottomrule

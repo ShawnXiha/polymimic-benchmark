@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""CLI entry point for the Stage 1 baseline benchmark."""
+
 import argparse
 from pathlib import Path
 
@@ -10,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
+    """Parse CLI arguments and write Stage 1 benchmark artifacts."""
+
     parser = argparse.ArgumentParser(description="Run baseline and method benchmark")
     parser.add_argument(
         "--train", type=Path, default=ROOT / "data/processed/train.jsonl"

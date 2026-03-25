@@ -77,5 +77,5 @@
 
 ## 高层实验规划参考
 
-- `experiment-plan.md`
+- `planning/experiments/experiment-plan.md`
 - `experiments/pipeline-tracker.md`

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""Load and normalize record-like data from GlycoShape archive exports."""
+
 import json
 import zipfile
 from pathlib import Path
@@ -17,12 +19,16 @@ from .glycowork_loader import load_canonicalizer
 
 
 def discover_glycoshape_archives(base_dir: Path) -> list[Path]:
+    """Return all zip archives in the configured GlycoShape source directory."""
+
     if not base_dir.exists():
         return []
     return sorted(path for path in base_dir.glob("*.zip") if path.is_file())
 
 
 def _read_data_json(archive_path: Path) -> dict[str, Any] | None:
+    """Read the canonical `data.json` payload from a GlycoShape archive."""
+
     try:
         with zipfile.ZipFile(archive_path) as zf:
             return json.loads(zf.read("data.json"))
@@ -31,6 +37,8 @@ def _read_data_json(archive_path: Path) -> dict[str, Any] | None:
 
 
 def _select_raw_glycan(archetype: dict[str, Any]) -> str:
+    """Pick the most useful string representation available in the archive."""
+
     for key in ("iupac_extended", "wurcs", "glycoct", "smiles", "name"):
         value = archetype.get(key)
         if isinstance(value, str) and value.strip():
@@ -39,6 +47,8 @@ def _select_raw_glycan(archetype: dict[str, Any]) -> str:
 
 
 def _normalize_components(value: object) -> dict[str, int]:
+    """Convert arbitrary mapping-like component payloads into int counts."""
+
     if not isinstance(value, dict):
         return {}
     normalized: dict[str, int] = {}
@@ -51,6 +61,8 @@ def _normalize_components(value: object) -> dict[str, int]:
 
 
 def _normalize_motifs(archetype: dict[str, Any]) -> list[str]:
+    """Normalize optional motif annotations into a compact string list."""
+
     motifs = archetype.get("motifs")
     if isinstance(motifs, list):
         return [str(item) for item in motifs if str(item)]
@@ -58,6 +70,8 @@ def _normalize_motifs(archetype: dict[str, Any]) -> list[str]:
 
 
 def _cluster_count(archetype: dict[str, Any]) -> int:
+    """Return the number of cluster entries if they are present."""
+
     clusters = archetype.get("clusters")
     if isinstance(clusters, dict):
         return len(clusters)
@@ -65,6 +79,8 @@ def _cluster_count(archetype: dict[str, Any]) -> int:
 
 
 def build_glycoshape_records_dataframe(source_dir: Path) -> pd.DataFrame:
+    """Build the canonical processed-record table from GlycoShape archives."""
+
     canonicalize = load_canonicalizer()
     records: list[dict[str, object]] = []
     for archive_path in discover_glycoshape_archives(source_dir):
@@ -78,6 +94,8 @@ def build_glycoshape_records_dataframe(source_dir: Path) -> pd.DataFrame:
         raw_glycan = _select_raw_glycan(typed_archetype)
         if not raw_glycan:
             continue
+        # Every downstream stage operates on a canonical string plus derived
+        # structural fields, so we normalize them once here.
         canonical = canonicalize(raw_glycan)
         tokens = tokenize_canonical_glycan(canonical)
         components = _normalize_components(typed_archetype.get("components"))

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""Constraint-aware reranking and family-aware synthetic generators."""
+
 from dataclasses import dataclass
 import random
 
@@ -22,6 +24,8 @@ from ..data.constraints import (
 
 
 def _motif_overlap_score(query_motifs: list[str], candidate_motifs: list[str]) -> float:
+    """Measure how much of the query motif set is recovered."""
+
     if not query_motifs:
         return 0.0
     query_set = set(query_motifs)
@@ -32,6 +36,8 @@ def _motif_overlap_score(query_motifs: list[str], candidate_motifs: list[str]) -
 def _component_overlap_score(
     query_components: dict[str, int], candidate_components: dict[str, int]
 ) -> float:
+    """Return a count-aware Jaccard overlap over component dictionaries."""
+
     keys = set(query_components) | set(candidate_components)
     if not keys:
         return 1.0
@@ -55,6 +61,8 @@ def _branch_score(query_branch: int, candidate_branch: int) -> float:
 
 @dataclass(frozen=True, slots=True)
 class RerankerWeights:
+    """Weights for combining retrieval and structural-control signals."""
+
     component_overlap: float = 2.0
     family_match: float = 1.5
     branch_similarity: float = 1.0
@@ -64,6 +72,8 @@ class RerankerWeights:
 
 @dataclass(frozen=True, slots=True)
 class FamilyRepresentationConfig:
+    """Configuration for the family-representation generator variants."""
+
     method_name: str = "family_representation"
     use_family_conditioning: bool = True
     use_branch_conditioning: bool = True
@@ -71,6 +81,8 @@ class FamilyRepresentationConfig:
 
 
 class ConstraintAwareReranker:
+    """Re-score retrieval candidates using explicit structural constraints."""
+
     def __init__(
         self, train_records: pd.DataFrame, weights: RerankerWeights | None = None
     ) -> None:
@@ -87,6 +99,8 @@ class ConstraintAwareReranker:
         use_branch: bool = True,
         use_motif: bool = True,
     ) -> CandidateResult:
+        """Select the highest-scoring candidate under the configured weights."""
+
         best_candidate: CandidateResult | None = None
         best_score = float("-inf")
         for candidate in candidates:
@@ -124,6 +138,8 @@ class ConstraintAwareReranker:
 
 
 class FamilyAwarePrototypeGenerator:
+    """Rewrite a family-matched training template into a synthetic candidate."""
+
     def __init__(self, train_records: pd.DataFrame, seed: int = 7) -> None:
         self.train_records = train_records.reset_index(drop=True)
         self.random = random.Random(seed)
@@ -143,6 +159,8 @@ class FamilyAwarePrototypeGenerator:
     def _choose_template_family(
         self, target_family: str
     ) -> tuple[str, list[dict[str, object]]]:
+        """Pick the nearest available family if the exact target is missing."""
+
         if target_family in self.records_by_family:
             return target_family, self.records_by_family[target_family]
 
@@ -173,6 +191,8 @@ class FamilyAwarePrototypeGenerator:
         return {token: 1 for token in family_tokens}
 
     def _rewrite_glycan(self, template_glycan: str, target_family: str) -> str:
+        """Swap leading tokens in a template toward the target family tokens."""
+
         tokens = tokenize_canonical_glycan(template_glycan)
         target_tokens = self._parse_family_components(target_family)
         if not target_tokens:
@@ -187,6 +207,8 @@ class FamilyAwarePrototypeGenerator:
         return rewritten
 
     def generate_one(self, query: pd.Series) -> CandidateResult:
+        """Generate one synthetic family-aware prototype for a query row."""
+
         target_family = row_string(query, "family")
         template_family, templates = self._choose_template_family(target_family)
         if not templates:
@@ -223,6 +245,8 @@ class FamilyAwarePrototypeGenerator:
 
 
 class FamilyRepresentationGenerator:
+    """Render a family-conditioned structural prototype from query features."""
+
     def __init__(
         self,
         train_records: pd.DataFrame,
@@ -262,6 +286,8 @@ class FamilyRepresentationGenerator:
         return family_tokens or [row_string(query, "family") or "unknown"]
 
     def _reference_tokens(self, target_family: str) -> list[str]:
+        """Use in-family examples as lexical templates for token ordering."""
+
         reference_records = self._reference_family_records(target_family)
         if reference_records.empty:
             return ["unknown"]
@@ -283,6 +309,8 @@ class FamilyRepresentationGenerator:
         return [fallback_family or "unknown"]
 
     def _non_target_reference_tokens(self, target_family: str) -> list[str]:
+        """Fallback token source used by ablations that disable family cues."""
+
         non_target_records = self.train_records[
             self.train_records["family"] != target_family
         ]
@@ -306,11 +334,14 @@ class FamilyRepresentationGenerator:
         return [fallback_family or "unknown"]
 
     def _render_glycan(self, tokens: list[str], branch_count: int) -> str:
+        """Render a toy tree-like glycan string from ordered tokens."""
+
         if not tokens:
             return "unknown"
         root = tokens[0]
         branches = max(0, branch_count)
         for index, token in enumerate(tokens[1:], start=1):
+            # Early tokens become branches; later tokens extend the backbone.
             if index <= branches:
                 root = f"{root}[{token}]"
             else:
@@ -318,6 +349,8 @@ class FamilyRepresentationGenerator:
         return root
 
     def _reference_family_records(self, target_family: str) -> pd.DataFrame:
+        """Return in-family rows or the nearest family as a backoff."""
+
         same_family = self.train_records[self.train_records["family"] == target_family]
         if not same_family.empty:
             return same_family
@@ -359,6 +392,8 @@ class FamilyRepresentationGenerator:
         return self._template_mass(target_family)
 
     def generate_one(self, query: pd.Series) -> CandidateResult:
+        """Generate one family-representation candidate for a query row."""
+
         target_family = row_string(query, "family")
         branch_count = (
             row_int(query, "branch_count")
@@ -401,6 +436,8 @@ class FamilyRepresentationGenerator:
 def aggregate_unique_candidates(
     candidates: list[CandidateResult],
 ) -> list[CandidateResult]:
+    """Preserve candidate order while removing duplicate candidate ids."""
+
     deduped: dict[str, CandidateResult] = {}
     for candidate in candidates:
         deduped.setdefault(candidate.candidate_id, candidate)

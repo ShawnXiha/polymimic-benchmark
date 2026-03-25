@@ -2,6 +2,8 @@
 
 This directory contains the command-line entry points for data preparation, experiments, and manuscript builds.
 
+For a repo-wide code map and schema contract, see `CODEBASE_GUIDE.md`.
+
 ## Experiment scripts
 
 | Script | Purpose | Default inputs | Default outputs |

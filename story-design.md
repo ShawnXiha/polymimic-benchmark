@@ -125,3 +125,4 @@ If top-line novelty/diversity gains are modest, pivot to one of these:
 ## Honest Weakness to Include
 
 Include one controlled failure mode where tight constraints collapse diversity or where graph-valid candidates still look chemically repetitive. This defines the boundary: the framework improves control and plausibility, but does not solve full biochemical realism or functional mimicry.
+> Compatibility note: the preferred organized copy of this document now lives at `planning/paper-story/story-design.md`. This root-level file is retained temporarily to avoid breaking historical references.

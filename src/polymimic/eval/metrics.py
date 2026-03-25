@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""Evaluation metrics and summary builders for benchmark artifacts."""
+
 import pandas as pd
 
 from ..models.common import (
@@ -16,6 +18,8 @@ def _balanced_brackets(glycan: str) -> bool:
 
 
 def validity_score(candidate_glycan: str) -> float:
+    """Return 1 when the candidate string is non-empty and bracket-balanced."""
+
     return 1.0 if candidate_glycan and _balanced_brackets(candidate_glycan) else 0.0
 
 
@@ -69,6 +73,8 @@ def evaluate_predictions(
     query_records: pd.DataFrame,
     train_records: pd.DataFrame,
 ) -> pd.DataFrame:
+    """Score prediction rows against query and train-side reference records."""
+
     train_ids = set(train_records["record_id"].astype(str).tolist())
     by_candidate_id = {
         str(row["record_id"]): row for _, row in train_records.iterrows()
@@ -113,6 +119,8 @@ def evaluate_predictions(
 
 
 def summarize_metrics(prediction_metrics: pd.DataFrame) -> pd.DataFrame:
+    """Aggregate per-prediction metrics into per-method averages."""
+
     if prediction_metrics.empty:
         return pd.DataFrame(
             columns=[
@@ -152,6 +160,8 @@ def summarize_metrics(prediction_metrics: pd.DataFrame) -> pd.DataFrame:
 
 
 def summarize_family_control(prediction_metrics: pd.DataFrame) -> pd.DataFrame:
+    """Summarize control behavior grouped by query family and method."""
+
     columns = [
         "method",
         "query_family",
@@ -209,6 +219,8 @@ def build_sanity_audit(
     train_records: pd.DataFrame,
     query_records: pd.DataFrame,
 ) -> pd.DataFrame:
+    """Compute reviewer-facing sanity checks for leakage and collapse patterns."""
+
     columns = ["method", "check", "value"]
     if prediction_metrics.empty:
         return pd.DataFrame(columns=columns)

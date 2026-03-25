@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+"""Tests for dataset construction from GlycoShape-style archives."""
+
 import json
 import zipfile
 from pathlib import Path
@@ -8,6 +10,8 @@ from polymimic.data.glycoshape import build_glycoshape_records_dataframe
 
 
 def test_build_glycoshape_records_dataframe(tmp_path: Path) -> None:
+    """The archive loader should preserve key metadata and derived features."""
+
     archive_path = tmp_path / "GS99999.zip"
     payload = {
         "archetype": {
