@@ -1,0 +1,104 @@
+{
+  "stage1_baseline": [
+    {
+      "path": "results/stage1_baseline/prediction_metrics.jsonl",
+      "role": "Detailed per-query baseline prediction metrics"
+    },
+    {
+      "path": "results/stage1_baseline/summary_metrics.json",
+      "role": "Aggregated baseline summary metrics"
+    }
+  ],
+  "stage2_tuning": [
+    {
+      "path": "results/stage2_tuning/sweep_results.json",
+      "role": "Hyperparameter sweep results"
+    },
+    {
+      "path": "results/stage2_tuning/best_config.json",
+      "role": "Selected best reranker configuration"
+    },
+    {
+      "path": "results/stage2_tuning/stability_summary_best.jsonl",
+      "role": "Multi-seed stability summary for the best configuration"
+    },
+    {
+      "path": "results/stage2_tuning/seed_summary_best.jsonl",
+      "role": "Per-seed summary for the best configuration"
+    },
+    {
+      "path": "results/stage2_tuning/family_control_best.jsonl",
+      "role": "Family-control specific outputs for the tuned configuration"
+    },
+    {
+      "path": "results/stage2_tuning/sanity_audit_best.jsonl",
+      "role": "Sanity audit outputs for the tuned configuration"
+    }
+  ],
+  "stage3_method": [
+    {
+      "path": "results/stage3_method/stability_summary_stage3.jsonl",
+      "role": "Multi-seed aggregated metrics for proposed methods"
+    },
+    {
+      "path": "results/stage3_method/stage3_vs_stage2_comparison.jsonl",
+      "role": "Comparison of Stage 3 methods against the tuned baseline"
+    },
+    {
+      "path": "results/stage3_method/family_control_stage3.jsonl",
+      "role": "Family-control outputs for Stage 3 methods"
+    },
+    {
+      "path": "results/stage3_method/sanity_audit_stage3.jsonl",
+      "role": "Sanity audit outputs for Stage 3 methods"
+    }
+  ],
+  "stage4_ablation": [
+    {
+      "path": "results/stage4_ablation/stage4_ablation_comparison.jsonl",
+      "role": "Detailed comparison of ablation variants"
+    },
+    {
+      "path": "results/stage4_ablation/stability_summary_stage4.jsonl",
+      "role": "Multi-seed summary for ablation variants"
+    },
+    {
+      "path": "results/stage4_ablation/family_control_stage4.jsonl",
+      "role": "Family-control outputs for ablation stage"
+    },
+    {
+      "path": "results/stage4_ablation/sanity_audit_stage4.jsonl",
+      "role": "Sanity audit outputs for ablation stage"
+    },
+    {
+      "path": "results/stage4_ablation/stage4_vs_stage2_comparison.jsonl",
+      "role": "Stage 4 versus tuned baseline comparison"
+    }
+  ],
+  "tracking_docs": [
+    {
+      "path": "experiment-plan.md",
+      "role": "Experiment design and claim-to-evidence planning"
+    },
+    {
+      "path": "experiments/pipeline-tracker.md",
+      "role": "Stage-by-stage execution status and summarized findings"
+    },
+    {
+      "path": "experiments/stage1_baseline/trajectory.md",
+      "role": "Trajectory log for baseline stage"
+    },
+    {
+      "path": "experiments/stage2_tuning/trajectory.md",
+      "role": "Trajectory log for tuning stage"
+    },
+    {
+      "path": "experiments/stage3_method/trajectory.md",
+      "role": "Trajectory log for proposed method stage"
+    },
+    {
+      "path": "experiments/stage4_ablation/trajectory.md",
+      "role": "Trajectory log for ablation stage"
+    }
+  ]
+}

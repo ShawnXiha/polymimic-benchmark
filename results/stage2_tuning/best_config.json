@@ -1,0 +1,49 @@
+{
+  "config_id": "config_072",
+  "method": "constraint_aware",
+  "seeds": [
+    7,
+    13,
+    29
+  ],
+  "use_branch": true,
+  "use_motif": true,
+  "objective": 0.32011650859756396,
+  "metrics": {
+    "validity": {
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "constraint_satisfaction": {
+      "mean": 0.6056213932587559,
+      "std": 0.0009678634437449249
+    },
+    "novelty": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "target_family": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "mass_utility": {
+      "mean": 0.09461938984060092,
+      "std": 0.002761643953584933
+    },
+    "diversity": {
+      "mean": 0.5732600732600732,
+      "std": 0.002590134729621044
+    },
+    "self_retrieval_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    }
+  },
+  "reranker_weights": {
+    "component_overlap": 2.5,
+    "family_match": 1.0,
+    "branch_similarity": 0.5,
+    "motif_overlap": 0.5,
+    "retrieval_score": 0.1
+  }
+}

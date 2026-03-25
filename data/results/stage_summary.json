@@ -1,0 +1,85 @@
+{
+  "stage1_baseline": {
+    "summary_file": "results/stage1_baseline/summary_metrics.json",
+    "best_reported_baseline_view": {
+      "constraint_aware": {
+        "validity": 1.0,
+        "constraint_satisfaction": 0.596713573361925,
+        "target_family": 0.0,
+        "mass_utility": 0.05273278488083631,
+        "diversity": 0.554945054945055
+      },
+      "graph_retrieval": {
+        "mass_utility": 0.5278190443832919
+      },
+      "rule_based": {
+        "diversity": 0.8846153846153846
+      },
+      "string_retrieval": {
+        "constraint_satisfaction": 0.5942028514830713
+      }
+    },
+    "interpretation": "Runnable baseline benchmark established with high validity but no target-family control."
+  },
+  "stage2_tuning": {
+    "best_config_file": "results/stage2_tuning/best_config.json",
+    "config_id": "config_072",
+    "seeds": [7, 13, 29],
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity_mean": 1.0,
+      "constraint_satisfaction_mean": 0.6056213932587559,
+      "target_family_mean": 0.0,
+      "mass_utility_mean": 0.09461938984060092,
+      "diversity_mean": 0.5732600732600732
+    },
+    "interpretation": "Tuning improved stability and slightly improved constraint satisfaction, but target-family control remained unresolved."
+  },
+  "stage3_method": {
+    "comparison_file": "results/stage3_method/stage3_vs_stage2_comparison.jsonl",
+    "best_method": "family_representation",
+    "key_metrics": {
+      "validity": 1.0,
+      "constraint_satisfaction": 0.8690038136,
+      "target_family": 0.6978021978,
+      "mass_utility": 0.0113702748,
+      "diversity": 1.0,
+      "self_retrieval_rate": 0.0
+    },
+    "delta_vs_tuned_baseline": {
+      "constraint_satisfaction": 0.2633824204,
+      "target_family": 0.6978021978,
+      "mass_utility": -0.0832491151,
+      "diversity": 0.4267399267
+    },
+    "interpretation": "Family-aware representation improves controllability substantially, with a remaining tradeoff in mass utility."
+  },
+  "stage4_ablation": {
+    "comparison_file": "results/stage4_ablation/stage4_ablation_comparison.jsonl",
+    "reference_method": "family_representation",
+    "key_ablation_findings": {
+      "no_family": {
+        "constraint_satisfaction_delta": -0.6848784286,
+        "target_family_delta": -0.6941391941
+      },
+      "no_branch": {
+        "branch_accuracy_delta": -0.2747252747
+      },
+      "family_aware_prototype": {
+        "constraint_satisfaction_delta": -0.6516666772,
+        "target_family_delta": -0.6978021978
+      },
+      "mass_query": {
+        "mass_utility_delta": 0.9886297252,
+        "note": "diagnostic-only because it uses privileged query mass"
+      }
+    },
+    "interpretation": "Family conditioning is essential for the Stage 3 gain, and branch-sensitive evaluation confirms branch conditioning matters."
+  }
+}

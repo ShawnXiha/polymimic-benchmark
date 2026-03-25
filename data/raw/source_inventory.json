@@ -1,0 +1,10 @@
+{
+  "canonical_source_dir": "/home/qiang/datasets/GlycoShape",
+  "source_type": "GlycoShape zip archives",
+  "archive_count": 883,
+  "zone_identifier_count": 883,
+  "first_archive": "GS00001.zip",
+  "last_archive": "GS00934.zip",
+  "included_in_repository": false,
+  "reason_not_copied": "Large external source-of-truth dataset is documented by manifest and regeneration instructions instead of duplicated into the repository"
+}

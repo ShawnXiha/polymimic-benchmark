@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+\begin{document}
+\begin{tikzpicture}[
+		node distance=10mm and 10mm,
+		box/.style={draw, rounded corners, align=left, minimum width=53mm, minimum height=16mm, fill=gray!10},
+		good/.style={draw, rounded corners, align=left, minimum width=53mm, minimum height=16mm, fill=green!12},
+		bad/.style={draw, rounded corners, align=left, minimum width=53mm, minimum height=16mm, fill=red!8}
+	]
+	\node[good] (success) at (0,0) {\textbf{Success case: full hierarchical generator}\\Target family: matched\\Topology/branching target: matched (branch\_accuracy $\approx 1.0$)\\Interpretation: composition $\rightarrow$ topology decoupling preserves control};
+	\node[bad, right=of success] (failure) {\textbf{Failure case: no-branch control variant}\\Target family: still matched\\Topology/branching target: degraded (branch\_accuracy $\approx 0.73$)\\Interpretation: family-only signals are insufficient for branch topology fidelity};
+	\node[box, below=of failure] (utility) {\textbf{Secondary utility caveat}\\Mass utility can be repaired by mass-aware diagnostic decode\\but this injects privileged target-side mass and is not fair deployment-time evidence};
+	\draw[->, thick] (success) -- node[above, align=center]{topology-control contrast} (failure);
+	\draw[->, thick] (failure) -- node[right, align=left]{separate failure axis} (utility);
+	\node[align=center] at (3.2,-3.45) {Qualitative success-vs-failure panel: branch/topology control differs clearly even when family control appears similar.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\begin{document}
+\begin{tikzpicture}[
+	box/.style={draw, rounded corners, align=center, minimum width=34mm, minimum height=12mm, fill=gray!10},
+	arrow/.style={-{Latex[length=2mm]}, thick}
+	]
+	\node[box] (baseline) at (0,0) {Tuned retrieval+rerank\\stable but lacks family control};
+	\node[box] (ours) at (5.2,0) {Family-representation\\high control + novelty};
+	\draw[arrow] (baseline) -- node[above]{architectural shift} (ours);
+	\node[align=center] at (2.6,-1.8) {Teaser summary panel: benchmark case study showing\\the move from reranking to explicit conditioned generation.};
+\end{tikzpicture}
+\end{document}

@@ -213,10 +213,10 @@ The repository now includes a publisher-facing data package under `data/`.
 
 It contains:
 
-- bilingual documentation
+- bilingual documentation for raw data, processed data, methods, and results
 - processed dataset files used by the experiments
 - raw data provenance and source inventory
-- analysis method summaries
+- analysis method summaries and evaluation protocols
 - result summaries for publication support
 
 See `data/README.md` for details.

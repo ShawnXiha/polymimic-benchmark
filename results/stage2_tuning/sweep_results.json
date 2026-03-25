@@ -1,0 +1,4430 @@
+[
+  {
+    "config_id": "config_000",
+    "objective": 0.3144502337577652,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6002689008183514,
+        "std": 0.0007337862537749283
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08199412729552082,
+        "std": 0.002631650315045275
+      },
+      "diversity": {
+        "mean": 0.5586080586080586,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_001",
+    "objective": 0.29909550715920125,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5947435805952289,
+        "std": 0.0007832802413855694
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01994184209410362,
+        "std": 4.1539804372401995e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_002",
+    "objective": 0.2988574545770973,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5946214804731288,
+        "std": 0.0005920307953419379
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01994205537406019,
+        "std": 3.3700473370781053e-06
+      },
+      "diversity": {
+        "mean": 0.5457875457875457,
+        "std": 0.0025901347296210966
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_003",
+    "objective": 0.31393613007820587,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5991242121736627,
+        "std": 0.0003125965991489777
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08199915834827338,
+        "std": 0.002647364361016569
+      },
+      "diversity": {
+        "mean": 0.5586080586080586,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_004",
+    "objective": 0.2996551315471703,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5935531044047527,
+        "std": 0.0008303019007127973
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.025418535462520153,
+        "std": 5.2630337934584e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_005",
+    "objective": 0.29895267632690486,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5944383302899786,
+        "std": 0.000755600684363858
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019914501119434994,
+        "std": 4.075725424463327e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505494,
+        "std": 0.00448624495015237
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_006",
+    "objective": 0.314969377844604,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5961421514992944,
+        "std": 0.0010698812664563175
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09112778095033984,
+        "std": 0.002258810073482649
+      },
+      "diversity": {
+        "mean": 0.5695970695970696,
+        "std": 0.006852852356728806
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_007",
+    "objective": 0.3032227563037736,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5953515298295519,
+        "std": 0.0010952243381558242
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.03646294929248629,
+        "std": 7.337342175597014e-06
+      },
+      "diversity": {
+        "mean": 0.5604395604395604,
+        "std": 0.004486244950152325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_008",
+    "objective": 0.29876798950267025,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5946214804731288,
+        "std": 0.0005920307953419379
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019952605459800415,
+        "std": 1.3553024773628223e-05
+      },
+      "diversity": {
+        "mean": 0.5439560439560439,
+        "std": 0.00448624495015237
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_009",
+    "objective": 0.3145317649824908,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5957758511329939,
+        "std": 0.0014536463120030027
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08930601700607482,
+        "std": 0.0034745963857128613
+      },
+      "diversity": {
+        "mean": 0.5714285714285714,
+        "std": 0.0077704041888631325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_010",
+    "objective": 0.30413036620665607,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5947497506563441,
+        "std": 0.0009587671446530925
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.041897126488740506,
+        "std": 5.266809414981261e-05
+      },
+      "diversity": {
+        "mean": 0.5622710622710623,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_011",
+    "objective": 0.29886321125247783,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5944383302899786,
+        "std": 0.000755600684363858
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01992505120517522,
+        "std": 2.5897529608183497e-05
+      },
+      "diversity": {
+        "mean": 0.5476190476190476,
+        "std": 0.002590134729621096
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_012",
+    "objective": 0.3144502337577652,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6002689008183514,
+        "std": 0.0007337862537749283
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08199412729552082,
+        "std": 0.002631650315045275
+      },
+      "diversity": {
+        "mean": 0.5586080586080586,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_013",
+    "objective": 0.29909550715920125,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5947435805952289,
+        "std": 0.0007832802413855694
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01994184209410362,
+        "std": 4.1539804372401995e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_014",
+    "objective": 0.2988574545770973,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5946214804731288,
+        "std": 0.0005920307953419379
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01994205537406019,
+        "std": 3.3700473370781053e-06
+      },
+      "diversity": {
+        "mean": 0.5457875457875457,
+        "std": 0.0025901347296210966
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_015",
+    "objective": 0.31393613007820587,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5991242121736627,
+        "std": 0.0003125965991489777
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08199915834827338,
+        "std": 0.002647364361016569
+      },
+      "diversity": {
+        "mean": 0.5586080586080586,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_016",
+    "objective": 0.2996551315471703,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5935531044047527,
+        "std": 0.0008303019007127973
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.025418535462520153,
+        "std": 5.2630337934584e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_017",
+    "objective": 0.29895267632690486,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5944383302899786,
+        "std": 0.000755600684363858
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019914501119434994,
+        "std": 4.075725424463327e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505494,
+        "std": 0.00448624495015237
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_018",
+    "objective": 0.314969377844604,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5961421514992944,
+        "std": 0.0010698812664563175
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09112778095033984,
+        "std": 0.002258810073482649
+      },
+      "diversity": {
+        "mean": 0.5695970695970696,
+        "std": 0.006852852356728806
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_019",
+    "objective": 0.3032227563037736,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5953515298295519,
+        "std": 0.0010952243381558242
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.03646294929248629,
+        "std": 7.337342175597014e-06
+      },
+      "diversity": {
+        "mean": 0.5604395604395604,
+        "std": 0.004486244950152325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_020",
+    "objective": 0.29876798950267025,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5946214804731288,
+        "std": 0.0005920307953419379
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019952605459800415,
+        "std": 1.3553024773628223e-05
+      },
+      "diversity": {
+        "mean": 0.5439560439560439,
+        "std": 0.00448624495015237
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_021",
+    "objective": 0.3145317649824908,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5957758511329939,
+        "std": 0.0014536463120030027
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08930601700607482,
+        "std": 0.0034745963857128613
+      },
+      "diversity": {
+        "mean": 0.5714285714285714,
+        "std": 0.0077704041888631325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_022",
+    "objective": 0.30413036620665607,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5947497506563441,
+        "std": 0.0009587671446530925
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.041897126488740506,
+        "std": 5.266809414981261e-05
+      },
+      "diversity": {
+        "mean": 0.5622710622710623,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_023",
+    "objective": 0.29886321125247783,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5944383302899786,
+        "std": 0.000755600684363858
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01992505120517522,
+        "std": 2.5897529608183497e-05
+      },
+      "diversity": {
+        "mean": 0.5476190476190476,
+        "std": 0.002590134729621096
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_024",
+    "objective": 0.3144502337577652,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6002689008183514,
+        "std": 0.0007337862537749283
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08199412729552082,
+        "std": 0.002631650315045275
+      },
+      "diversity": {
+        "mean": 0.5586080586080586,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_025",
+    "objective": 0.29909550715920125,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5947435805952289,
+        "std": 0.0007832802413855694
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01994184209410362,
+        "std": 4.1539804372401995e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_026",
+    "objective": 0.2988574545770973,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5946214804731288,
+        "std": 0.0005920307953419379
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01994205537406019,
+        "std": 3.3700473370781053e-06
+      },
+      "diversity": {
+        "mean": 0.5457875457875457,
+        "std": 0.0025901347296210966
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_027",
+    "objective": 0.31393613007820587,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5991242121736627,
+        "std": 0.0003125965991489777
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08199915834827338,
+        "std": 0.002647364361016569
+      },
+      "diversity": {
+        "mean": 0.5586080586080586,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_028",
+    "objective": 0.2996551315471703,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5935531044047527,
+        "std": 0.0008303019007127973
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.025418535462520153,
+        "std": 5.2630337934584e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_029",
+    "objective": 0.29895267632690486,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5944383302899786,
+        "std": 0.000755600684363858
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019914501119434994,
+        "std": 4.075725424463327e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505494,
+        "std": 0.00448624495015237
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_030",
+    "objective": 0.314969377844604,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5961421514992944,
+        "std": 0.0010698812664563175
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09112778095033984,
+        "std": 0.002258810073482649
+      },
+      "diversity": {
+        "mean": 0.5695970695970696,
+        "std": 0.006852852356728806
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_031",
+    "objective": 0.3032227563037736,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5953515298295519,
+        "std": 0.0010952243381558242
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.03646294929248629,
+        "std": 7.337342175597014e-06
+      },
+      "diversity": {
+        "mean": 0.5604395604395604,
+        "std": 0.004486244950152325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_032",
+    "objective": 0.29876798950267025,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5946214804731288,
+        "std": 0.0005920307953419379
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019952605459800415,
+        "std": 1.3553024773628223e-05
+      },
+      "diversity": {
+        "mean": 0.5439560439560439,
+        "std": 0.00448624495015237
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_033",
+    "objective": 0.3145317649824908,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5957758511329939,
+        "std": 0.0014536463120030027
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08930601700607482,
+        "std": 0.0034745963857128613
+      },
+      "diversity": {
+        "mean": 0.5714285714285714,
+        "std": 0.0077704041888631325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_034",
+    "objective": 0.30413036620665607,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5947497506563441,
+        "std": 0.0009587671446530925
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.041897126488740506,
+        "std": 5.266809414981261e-05
+      },
+      "diversity": {
+        "mean": 0.5622710622710623,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_035",
+    "objective": 0.29886321125247783,
+    "reranker_weights": {
+      "component_overlap": 1.5,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5944383302899786,
+        "std": 0.000755600684363858
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01992505120517522,
+        "std": 2.5897529608183497e-05
+      },
+      "diversity": {
+        "mean": 0.5476190476190476,
+        "std": 0.002590134729621096
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_036",
+    "objective": 0.3167369885706861,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6035212040706547,
+        "std": 0.0003574407614935817
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08382084175306548,
+        "std": 0.002566655645872056
+      },
+      "diversity": {
+        "mean": 0.5677655677655677,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_037",
+    "objective": 0.30397080528985976,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5984916182718382,
+        "std": 0.00035512424684289526
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.03634312343290094,
+        "std": 4.915617661973143e-05
+      },
+      "diversity": {
+        "mean": 0.5476190476190476,
+        "std": 0.002590134729621096
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_038",
+    "objective": 0.2988574545770973,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5946214804731288,
+        "std": 0.0005920307953419379
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01994205537406019,
+        "std": 3.3700473370781053e-06
+      },
+      "diversity": {
+        "mean": 0.5457875457875457,
+        "std": 0.0025901347296210966
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_039",
+    "objective": 0.3165842748218168,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6019644275138781,
+        "std": 0.0008106142275954982
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08747577117721701,
+        "std": 0.002641939447295622
+      },
+      "diversity": {
+        "mean": 0.5641025641025641,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_040",
+    "objective": 0.3046861093583226,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5974450457966941,
+        "std": 0.0007832802413855694
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.041816556386413684,
+        "std": 4.1539804372400653e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_041",
+    "objective": 0.29895267632690486,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5944383302899786,
+        "std": 0.000755600684363858
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019914501119434994,
+        "std": 4.075725424463327e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505494,
+        "std": 0.00448624495015237
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_042",
+    "objective": 0.31445429786318047,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5998618445047016,
+        "std": 0.00041831681946649516
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.0801830717810561,
+        "std": 0.0022591131136953276
+      },
+      "diversity": {
+        "mean": 0.5695970695970696,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_043",
+    "objective": 0.3065567014291469,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5983204524413316,
+        "std": 0.0002500155044372225
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.047368349958599225,
+        "std": 1.5355470672518854e-05
+      },
+      "diversity": {
+        "mean": 0.5567765567765567,
+        "std": 0.00933886357800878
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_044",
+    "objective": 0.29876798950267025,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5946214804731288,
+        "std": 0.0005920307953419379
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019952605459800415,
+        "std": 1.3553024773628223e-05
+      },
+      "diversity": {
+        "mean": 0.5439560439560439,
+        "std": 0.00448624495015237
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_045",
+    "objective": 0.31450580583711096,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5987629434058005,
+        "std": 0.0005593009583607047
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08382889003898718,
+        "std": 0.003473857259254392
+      },
+      "diversity": {
+        "mean": 0.5659340659340659,
+        "std": 0.004486244950152325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_046",
+    "objective": 0.30741576928972336,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5974047015255807,
+        "std": 0.0004985782514216476
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.0528083779061701,
+        "std": 5.36948369915261e-05
+      },
+      "diversity": {
+        "mean": 0.5604395604395604,
+        "std": 0.004486244950152325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_047",
+    "objective": 0.29886321125247783,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5944383302899786,
+        "std": 0.000755600684363858
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01992505120517522,
+        "std": 2.5897529608183497e-05
+      },
+      "diversity": {
+        "mean": 0.5476190476190476,
+        "std": 0.002590134729621096
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_048",
+    "objective": 0.3167369885706861,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6035212040706547,
+        "std": 0.0003574407614935817
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08382084175306548,
+        "std": 0.002566655645872056
+      },
+      "diversity": {
+        "mean": 0.5677655677655677,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_049",
+    "objective": 0.30397080528985976,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5984916182718382,
+        "std": 0.00035512424684289526
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.03634312343290094,
+        "std": 4.915617661973143e-05
+      },
+      "diversity": {
+        "mean": 0.5476190476190476,
+        "std": 0.002590134729621096
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_050",
+    "objective": 0.2988574545770973,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5946214804731288,
+        "std": 0.0005920307953419379
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01994205537406019,
+        "std": 3.3700473370781053e-06
+      },
+      "diversity": {
+        "mean": 0.5457875457875457,
+        "std": 0.0025901347296210966
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_051",
+    "objective": 0.3165842748218168,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6019644275138781,
+        "std": 0.0008106142275954982
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08747577117721701,
+        "std": 0.002641939447295622
+      },
+      "diversity": {
+        "mean": 0.5641025641025641,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_052",
+    "objective": 0.3046861093583226,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5974450457966941,
+        "std": 0.0007832802413855694
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.041816556386413684,
+        "std": 4.1539804372400653e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_053",
+    "objective": 0.29895267632690486,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5944383302899786,
+        "std": 0.000755600684363858
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019914501119434994,
+        "std": 4.075725424463327e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505494,
+        "std": 0.00448624495015237
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_054",
+    "objective": 0.31445429786318047,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5998618445047016,
+        "std": 0.00041831681946649516
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.0801830717810561,
+        "std": 0.0022591131136953276
+      },
+      "diversity": {
+        "mean": 0.5695970695970696,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_055",
+    "objective": 0.3065567014291469,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5983204524413316,
+        "std": 0.0002500155044372225
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.047368349958599225,
+        "std": 1.5355470672518854e-05
+      },
+      "diversity": {
+        "mean": 0.5567765567765567,
+        "std": 0.00933886357800878
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_056",
+    "objective": 0.29876798950267025,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5946214804731288,
+        "std": 0.0005920307953419379
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019952605459800415,
+        "std": 1.3553024773628223e-05
+      },
+      "diversity": {
+        "mean": 0.5439560439560439,
+        "std": 0.00448624495015237
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_057",
+    "objective": 0.31450580583711096,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5987629434058005,
+        "std": 0.0005593009583607047
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08382889003898718,
+        "std": 0.003473857259254392
+      },
+      "diversity": {
+        "mean": 0.5659340659340659,
+        "std": 0.004486244950152325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_058",
+    "objective": 0.30741576928972336,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5974047015255807,
+        "std": 0.0004985782514216476
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.0528083779061701,
+        "std": 5.36948369915261e-05
+      },
+      "diversity": {
+        "mean": 0.5604395604395604,
+        "std": 0.004486244950152325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_059",
+    "objective": 0.29886321125247783,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5944383302899786,
+        "std": 0.000755600684363858
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01992505120517522,
+        "std": 2.5897529608183497e-05
+      },
+      "diversity": {
+        "mean": 0.5476190476190476,
+        "std": 0.002590134729621096
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_060",
+    "objective": 0.3167369885706861,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6035212040706547,
+        "std": 0.0003574407614935817
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08382084175306548,
+        "std": 0.002566655645872056
+      },
+      "diversity": {
+        "mean": 0.5677655677655677,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_061",
+    "objective": 0.30397080528985976,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5984916182718382,
+        "std": 0.00035512424684289526
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.03634312343290094,
+        "std": 4.915617661973143e-05
+      },
+      "diversity": {
+        "mean": 0.5476190476190476,
+        "std": 0.002590134729621096
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_062",
+    "objective": 0.2988574545770973,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5946214804731288,
+        "std": 0.0005920307953419379
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01994205537406019,
+        "std": 3.3700473370781053e-06
+      },
+      "diversity": {
+        "mean": 0.5457875457875457,
+        "std": 0.0025901347296210966
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_063",
+    "objective": 0.3165842748218168,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6019644275138781,
+        "std": 0.0008106142275954982
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08747577117721701,
+        "std": 0.002641939447295622
+      },
+      "diversity": {
+        "mean": 0.5641025641025641,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_064",
+    "objective": 0.3046861093583226,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5974450457966941,
+        "std": 0.0007832802413855694
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.041816556386413684,
+        "std": 4.1539804372400653e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_065",
+    "objective": 0.29895267632690486,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5944383302899786,
+        "std": 0.000755600684363858
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019914501119434994,
+        "std": 4.075725424463327e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505494,
+        "std": 0.00448624495015237
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_066",
+    "objective": 0.31445429786318047,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5998618445047016,
+        "std": 0.00041831681946649516
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.0801830717810561,
+        "std": 0.0022591131136953276
+      },
+      "diversity": {
+        "mean": 0.5695970695970696,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_067",
+    "objective": 0.3065567014291469,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5983204524413316,
+        "std": 0.0002500155044372225
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.047368349958599225,
+        "std": 1.5355470672518854e-05
+      },
+      "diversity": {
+        "mean": 0.5567765567765567,
+        "std": 0.00933886357800878
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_068",
+    "objective": 0.29876798950267025,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5946214804731288,
+        "std": 0.0005920307953419379
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019952605459800415,
+        "std": 1.3553024773628223e-05
+      },
+      "diversity": {
+        "mean": 0.5439560439560439,
+        "std": 0.00448624495015237
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_069",
+    "objective": 0.31450580583711096,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5987629434058005,
+        "std": 0.0005593009583607047
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.08382889003898718,
+        "std": 0.003473857259254392
+      },
+      "diversity": {
+        "mean": 0.5659340659340659,
+        "std": 0.004486244950152325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_070",
+    "objective": 0.30741576928972336,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5974047015255807,
+        "std": 0.0004985782514216476
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.0528083779061701,
+        "std": 5.36948369915261e-05
+      },
+      "diversity": {
+        "mean": 0.5604395604395604,
+        "std": 0.004486244950152325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_071",
+    "objective": 0.29886321125247783,
+    "reranker_weights": {
+      "component_overlap": 2.0,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5944383302899786,
+        "std": 0.000755600684363858
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01992505120517522,
+        "std": 2.5897529608183497e-05
+      },
+      "diversity": {
+        "mean": 0.5476190476190476,
+        "std": 0.002590134729621096
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_072",
+    "objective": 0.32011650859756396,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6056213932587559,
+        "std": 0.0009678634437449249
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09461938984060092,
+        "std": 0.002761643953584933
+      },
+      "diversity": {
+        "mean": 0.5732600732600732,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_073",
+    "objective": 0.3041298310387374,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5986442434244633,
+        "std": 0.0001777761827197157
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.03633697012600708,
+        "std": 5.7363358201108856e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_074",
+    "objective": 0.2990897504838207,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5949267307783791,
+        "std": 0.0005303609208271555
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019958846262988588,
+        "std": 2.2253096512853124e-05
+      },
+      "diversity": {
+        "mean": 0.5476190476190476,
+        "std": 0.002590134729621096
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_075",
+    "objective": 0.31987662191345256,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6040646167019793,
+        "std": 0.0005248465023261162
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09829633004641736,
+        "std": 0.0027059408920718613
+      },
+      "diversity": {
+        "mean": 0.5677655677655677,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_076",
+    "objective": 0.30484513510720024,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5975976709493193,
+        "std": 0.0005721355927480442
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.04181040307951983,
+        "std": 4.955577300266598e-05
+      },
+      "diversity": {
+        "mean": 0.5512820512820513,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_077",
+    "objective": 0.2991849722336283,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5947435805952289,
+        "std": 0.0007832802413855694
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019931292008363393,
+        "std": 5.541044772198513e-05
+      },
+      "diversity": {
+        "mean": 0.5512820512820513,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_078",
+    "objective": 0.3178737676498072,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6026140424492072,
+        "std": 0.0008347931942309378
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09108797533905189,
+        "std": 0.0022945174508859746
+      },
+      "diversity": {
+        "mean": 0.5695970695970696,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_079",
+    "objective": 0.30780023108696214,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5988560279769071,
+        "std": 0.00041369491070065653
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.05283882875050596,
+        "std": 2.281754564423668e-05
+      },
+      "diversity": {
+        "mean": 0.554945054945055,
+        "std": 0.004486244950152325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_080",
+    "objective": 0.29900028540939366,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5949267307783791,
+        "std": 0.0005303609208271555
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019969396348728814,
+        "std": 1.7698500788831426e-05
+      },
+      "diversity": {
+        "mean": 0.5457875457875457,
+        "std": 0.00518026945924214
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_081",
+    "objective": 0.3176338809656958,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6010572658924308,
+        "std": 0.0005147782264039746
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09476491554486834,
+        "std": 0.003474129066592584
+      },
+      "diversity": {
+        "mean": 0.5641025641025641,
+        "std": 0.005180269459242088
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_082",
+    "objective": 0.3086592989475386,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5979402770611562,
+        "std": 0.0005728643681044278
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.05827885669807684,
+        "std": 5.8756987156267846e-05
+      },
+      "diversity": {
+        "mean": 0.5586080586080586,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_083",
+    "objective": 0.29909550715920125,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5947435805952289,
+        "std": 0.0007832802413855694
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01994184209410362,
+        "std": 4.1539804372401995e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_084",
+    "objective": 0.32011650859756396,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6056213932587559,
+        "std": 0.0009678634437449249
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09461938984060092,
+        "std": 0.002761643953584933
+      },
+      "diversity": {
+        "mean": 0.5732600732600732,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_085",
+    "objective": 0.3041298310387374,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5986442434244633,
+        "std": 0.0001777761827197157
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.03633697012600708,
+        "std": 5.7363358201108856e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_086",
+    "objective": 0.2990897504838207,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5949267307783791,
+        "std": 0.0005303609208271555
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019958846262988588,
+        "std": 2.2253096512853124e-05
+      },
+      "diversity": {
+        "mean": 0.5476190476190476,
+        "std": 0.002590134729621096
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_087",
+    "objective": 0.31987662191345256,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6040646167019793,
+        "std": 0.0005248465023261162
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09829633004641736,
+        "std": 0.0027059408920718613
+      },
+      "diversity": {
+        "mean": 0.5677655677655677,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_088",
+    "objective": 0.30484513510720024,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5975976709493193,
+        "std": 0.0005721355927480442
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.04181040307951983,
+        "std": 4.955577300266598e-05
+      },
+      "diversity": {
+        "mean": 0.5512820512820513,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_089",
+    "objective": 0.2991849722336283,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.5,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5947435805952289,
+        "std": 0.0007832802413855694
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019931292008363393,
+        "std": 5.541044772198513e-05
+      },
+      "diversity": {
+        "mean": 0.5512820512820513,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_090",
+    "objective": 0.3178737676498072,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6026140424492072,
+        "std": 0.0008347931942309378
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09108797533905189,
+        "std": 0.0022945174508859746
+      },
+      "diversity": {
+        "mean": 0.5695970695970696,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_091",
+    "objective": 0.30780023108696214,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5988560279769071,
+        "std": 0.00041369491070065653
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.05283882875050596,
+        "std": 2.281754564423668e-05
+      },
+      "diversity": {
+        "mean": 0.554945054945055,
+        "std": 0.004486244950152325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_092",
+    "objective": 0.29900028540939366,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5949267307783791,
+        "std": 0.0005303609208271555
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019969396348728814,
+        "std": 1.7698500788831426e-05
+      },
+      "diversity": {
+        "mean": 0.5457875457875457,
+        "std": 0.00518026945924214
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_093",
+    "objective": 0.3176338809656958,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6010572658924308,
+        "std": 0.0005147782264039746
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09476491554486834,
+        "std": 0.003474129066592584
+      },
+      "diversity": {
+        "mean": 0.5641025641025641,
+        "std": 0.005180269459242088
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_094",
+    "objective": 0.3086592989475386,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5979402770611562,
+        "std": 0.0005728643681044278
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.05827885669807684,
+        "std": 5.8756987156267846e-05
+      },
+      "diversity": {
+        "mean": 0.5586080586080586,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_095",
+    "objective": 0.29909550715920125,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 1.5,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5947435805952289,
+        "std": 0.0007832802413855694
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01994184209410362,
+        "std": 4.1539804372401995e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_096",
+    "objective": 0.32011650859756396,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6056213932587559,
+        "std": 0.0009678634437449249
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09461938984060092,
+        "std": 0.002761643953584933
+      },
+      "diversity": {
+        "mean": 0.5732600732600732,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_097",
+    "objective": 0.3041298310387374,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5986442434244633,
+        "std": 0.0001777761827197157
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.03633697012600708,
+        "std": 5.7363358201108856e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_098",
+    "objective": 0.2990897504838207,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5949267307783791,
+        "std": 0.0005303609208271555
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019958846262988588,
+        "std": 2.2253096512853124e-05
+      },
+      "diversity": {
+        "mean": 0.5476190476190476,
+        "std": 0.002590134729621096
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_099",
+    "objective": 0.31987662191345256,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6040646167019793,
+        "std": 0.0005248465023261162
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09829633004641736,
+        "std": 0.0027059408920718613
+      },
+      "diversity": {
+        "mean": 0.5677655677655677,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_100",
+    "objective": 0.30484513510720024,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5975976709493193,
+        "std": 0.0005721355927480442
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.04181040307951983,
+        "std": 4.955577300266598e-05
+      },
+      "diversity": {
+        "mean": 0.5512820512820513,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_101",
+    "objective": 0.2991849722336283,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 2.0,
+      "branch_similarity": 0.5,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5947435805952289,
+        "std": 0.0007832802413855694
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019931292008363393,
+        "std": 5.541044772198513e-05
+      },
+      "diversity": {
+        "mean": 0.5512820512820513,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_102",
+    "objective": 0.3178737676498072,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6026140424492072,
+        "std": 0.0008347931942309378
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09108797533905189,
+        "std": 0.0022945174508859746
+      },
+      "diversity": {
+        "mean": 0.5695970695970696,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_103",
+    "objective": 0.30780023108696214,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5988560279769071,
+        "std": 0.00041369491070065653
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.05283882875050596,
+        "std": 2.281754564423668e-05
+      },
+      "diversity": {
+        "mean": 0.554945054945055,
+        "std": 0.004486244950152325
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_104",
+    "objective": 0.29900028540939366,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 0.5,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5949267307783791,
+        "std": 0.0005303609208271555
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.019969396348728814,
+        "std": 1.7698500788831426e-05
+      },
+      "diversity": {
+        "mean": 0.5457875457875457,
+        "std": 0.00518026945924214
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_105",
+    "objective": 0.3176338809656958,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.1
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.6010572658924308,
+        "std": 0.0005147782264039746
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.09476491554486834,
+        "std": 0.003474129066592584
+      },
+      "diversity": {
+        "mean": 0.5641025641025641,
+        "std": 0.005180269459242088
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_106",
+    "objective": 0.3086592989475386,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.25
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5979402770611562,
+        "std": 0.0005728643681044278
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.05827885669807684,
+        "std": 5.8756987156267846e-05
+      },
+      "diversity": {
+        "mean": 0.5586080586080586,
+        "std": 0.002590134729621044
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  {
+    "config_id": "config_107",
+    "objective": 0.29909550715920125,
+    "reranker_weights": {
+      "component_overlap": 2.5,
+      "family_match": 2.0,
+      "branch_similarity": 1.0,
+      "motif_overlap": 1.0,
+      "retrieval_score": 0.5
+    },
+    "metrics": {
+      "validity": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "constraint_satisfaction": {
+        "mean": 0.5947435805952289,
+        "std": 0.0007832802413855694
+      },
+      "novelty": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "target_family": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mass_utility": {
+        "mean": 0.01994184209410362,
+        "std": 4.1539804372401995e-05
+      },
+      "diversity": {
+        "mean": 0.5494505494505495,
+        "std": 0.0
+      },
+      "self_retrieval_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  }
+]

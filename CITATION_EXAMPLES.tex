@@ -1,0 +1,124 @@
+% =============================================================================
+% CITATION EXAMPLES - LaTeX Usage Examples
+% =============================================================================
+
+% --- INTRODUCTION EXAMPLES ---
+
+% Introduce the problem - glycan ML ecosystem
+While recent advances in glycan machine learning have produced strong representation 
+learning tools~\citep{thomes2021glycowork,burkholz2021sweetnet} and property 
+prediction benchmarks~\citep{xu2024glycanml}, the complementary task of \emph{generating} 
+novel polysaccharide-inspired structures remains underdeveloped.
+
+% Explain the gap
+Existing glycan-focused tools primarily address representation and prediction 
+tasks~\citep{joeres2024gifflar}, leaving a gap in \emph{generative} capabilities. 
+Meanwhile, molecular generation benchmarks like MOSES~\citep{polykovskiy2020moses} and 
+GuacaMol~\citep{brown2019guacamol} have matured for small molecules, but analogous 
+polysaccharide-specific benchmarks do not exist.
+
+% State the motivation
+Synthetic glycopolymers are increasingly important for biomedical applications including 
+vaccines~\citep{astronomo2010vaccines,graber2023glycovaccinology}, drug delivery~
+\citep{jiang2021nanomedicines}, and immune modulation~\citep{wang2025glucans}, but their 
+complex branching patterns and composition requirements make computational design challenging~
+\citep{dellbianco2020materials,ghadban2013glycopolymer,withers2021sequence}.
+
+
+% --- METHOD EXAMPLES ---
+
+% Representation layer
+We canonicalize source glycan records into a unified representation using GlycoCT~
+\citep{herget2008glycoct} and convert to graph form following the approach of 
+glycowork~\citep{thomes2021glycowork}.
+
+% Generator
+Our generator extends the constrained VAE framework of Liu et al.~
+\citep{liu2018constrainedvae} to handle polysaccharide-specific branching constraints, 
+similar in spirit to recent bidirectional RL approaches for molecular design~
+\citep{jang2025birlnn}.
+
+% Evaluation metrics
+We evaluate using validity, uniqueness, novelty, and distribution matching metrics 
+adapted from MOSES~\citep{polykovskiy2020moses}, supplemented with Fréchet 
+ChemNet Distance~\citep{preuer2018fcd} for assessing global distributional similarity.
+
+
+% --- EXPERIMENTS EXAMPLES ---
+
+% Baselines
+We compare against string-based baselines following MOSES~\citep{polykovskiy2020moses}, 
+graph-based methods including JT-VAE~\citep{jin2018jtvae} and GraphAF~\citep{shi2020graphaf}, 
+and retrieval-based approaches using glycowork~\citep{thomes2021glycowork}.
+
+% Polymer baselines
+For comparison with polymer generation work, we include the polymer pipeline of 
+Mohanty et al.~~\citep{mohanty2024polymerpipeline} and G-BigSMILES representations~
+\citep{schneider2024gbigsmiles}.
+
+% Evaluation framework
+We use the MolScore framework~\citep{degraaf2024molscore} to ensure standardized 
+comparison with established molecular generation benchmarks.
+
+
+% --- RELATED WORK EXAMPLES ---
+
+% Glycan ML subsection
+Existing glycan representation learning has progressed from SweetNet's graph-based 
+approach~\citep{burkholz2021sweetnet} to higher-order message passing with GIFFLAR~
+\citep{joeres2024gifflar} and foundation models like GlycanGT~\citep{tanaka2025glycangt}. 
+The GlycanML benchmark~\citep{xu2024glycanml} established evaluation protocols for 
+glycan property prediction, but did not address generative tasks.
+
+% Molecular generation subsection
+Molecular graph generation has evolved from junction tree VAEs~\citep{jin2018jtvae} 
+through autoregressive flows~\citep{shi2020graphaf} to diffusion-based approaches~
+\citep{vincent2023digress}. Constrained generation methods include RL-based approaches~
+\citep{you2018graphpolicy,olivecrona2017reinvent} and more recent structure-aware 
+frameworks~\citep{puri2025pure,jang2025birlnn,liu2025cocograph}.
+
+% Polymer generation subsection
+Polymer generation has recently seen renewed interest with PolyGen's atomic-level 
+approach~\citep{jain2025polygen} and hierarchical conformation models~\citep{wang2025polyconf}. 
+These methods demonstrate that polymer design is tractable computationally, but they 
+do not address the branching complexity specific to polysaccharide-inspired structures.
+
+% Benchmark subsection
+Established molecular generation benchmarks include MOSES~\citep{polykovskiy2020moses} 
+and GuacaMol~\citep{brown2019guacamol}, which together with more recent frameworks~
+\citep{degraaf2024molscore} provide standardized evaluation. However, none offer 
+polysaccharide-specific validity checking or branching-aware metrics.
+
+
+% --- CONCLUSION EXAMPLES ---
+
+% Scope statement
+Our work focuses on computational candidate generation and evaluation, not on 
+wet-lab validation of biological efficacy. We thus frame our contributions as a 
+\textit{benchmark and resource paper} following established patterns in molecular 
+generation~\citep{polykovskiy2020moses,brown2019guacamol}.
+
+% Future extensions
+Future work could extend this framework to downstream screening tasks such as 
+molecular docking or molecular dynamics, building on established protocols for 
+polysaccharide-protein interactions~\citep{brown2011dectin,gabius2023multivalent}.
+
+
+% =============================================================================
+% BIBLIOGRAPHY STYLE NOTE
+% =============================================================================
+% Use \bibliographystyle{...} with one of:
+%   - plainnat     (author-year, numbered)
+%   - unsrtnat     (numerical, unsorted)
+%   - abbrvnat    (abbreviated names)
+%   - natbib      (requires natbib package)
+%
+% Example:
+%   \bibliographystyle{plainnat}
+%   \bibliography{references}
+%
+% For author-year citations:
+%   \usepackage{natbib}
+%   \bibliographystyle{abbrvnat}
+%   \setcitestyle{authoryear,open={},close={}}
+

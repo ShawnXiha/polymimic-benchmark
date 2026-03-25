@@ -1,0 +1,12 @@
+{"method":"constraint_aware","validity":1.0,"constraint_satisfaction":0.605407718,"novelty":0.0,"target_family":0.0,"mass_utility":0.0964896964,"diversity":0.5714285714,"self_retrieval_rate":0.0,"seed":7}
+{"method":"graph_retrieval","validity":1.0,"constraint_satisfaction":0.307092378,"novelty":0.0,"target_family":0.0,"mass_utility":0.5278190444,"diversity":0.532967033,"self_retrieval_rate":0.0,"seed":7}
+{"method":"rule_based","validity":1.0,"constraint_satisfaction":0.1857810263,"novelty":0.0,"target_family":0.0,"mass_utility":0.007006572,"diversity":0.8846153846,"self_retrieval_rate":0.0,"seed":7}
+{"method":"string_retrieval","validity":1.0,"constraint_satisfaction":0.5942028515,"novelty":0.0,"target_family":0.0,"mass_utility":0.0199396724,"diversity":0.543956044,"self_retrieval_rate":0.0,"seed":7}
+{"method":"constraint_aware","validity":1.0,"constraint_satisfaction":0.6045573779,"novelty":0.0,"target_family":0.0,"mass_utility":0.0966534925,"diversity":0.5714285714,"self_retrieval_rate":0.0,"seed":13}
+{"method":"graph_retrieval","validity":1.0,"constraint_satisfaction":0.307092378,"novelty":0.0,"target_family":0.0,"mass_utility":0.5278190444,"diversity":0.532967033,"self_retrieval_rate":0.0,"seed":13}
+{"method":"rule_based","validity":1.0,"constraint_satisfaction":0.1814348489,"novelty":0.0,"target_family":0.0,"mass_utility":0.0104993098,"diversity":0.8296703297,"self_retrieval_rate":0.0,"seed":13}
+{"method":"string_retrieval","validity":1.0,"constraint_satisfaction":0.5942028515,"novelty":0.0,"target_family":0.0,"mass_utility":0.0199396724,"diversity":0.543956044,"self_retrieval_rate":0.0,"seed":13}
+{"method":"constraint_aware","validity":1.0,"constraint_satisfaction":0.6068990838,"novelty":0.0,"target_family":0.0,"mass_utility":0.0907149806,"diversity":0.5769230769,"self_retrieval_rate":0.0,"seed":29}
+{"method":"graph_retrieval","validity":1.0,"constraint_satisfaction":0.307092378,"novelty":0.0,"target_family":0.0,"mass_utility":0.5278190444,"diversity":0.532967033,"self_retrieval_rate":0.0,"seed":29}
+{"method":"rule_based","validity":1.0,"constraint_satisfaction":0.1954161556,"novelty":0.0,"target_family":0.0,"mass_utility":0.0047776845,"diversity":0.8406593407,"self_retrieval_rate":0.0,"seed":29}
+{"method":"string_retrieval","validity":1.0,"constraint_satisfaction":0.5942028515,"novelty":0.0,"target_family":0.0,"mass_utility":0.0199396724,"diversity":0.543956044,"self_retrieval_rate":0.0,"seed":29}

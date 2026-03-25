@@ -1,0 +1,59 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Local editor / OS noise
+.DS_Store
+
+# LaTeX intermediate files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.blg
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.synctex.gz(busy)
+
+# Temporary backup files
+*.bak
+*.bak0
+*.bak1
+*.bak2
+*.bak3
+*.bak4
+*.bak5
+
+# Tool-generated large intermediate outputs
+large_tool_results/
+
+# Large raw data archives / regenerated intermediates
+data/raw/*.zip
+data/raw/*.tar
+data/raw/*.tar.gz
+data/raw/*.tgz
+data/raw/*.gz
+data/raw/*.bz2
+data/raw/*.xz
+data/raw/*.7z
+data/raw/*.rar
+data/intermediate/
+data/tmp/
+data/cache/
+results/intermediate/
+results/tmp/
+results/cache/
+intermediate/
+tmp/
+cache/
+
+# Keep canonical build targets and source artifacts tracked when desired
+!*.bbl
+!*.pdf
+!figures/*.pdf

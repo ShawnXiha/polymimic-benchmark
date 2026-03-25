@@ -1,0 +1,38 @@
+[
+  {
+    "method": "constraint_aware",
+    "validity": 1.0,
+    "constraint_satisfaction": 0.596713573361925,
+    "novelty": 0.0,
+    "target_family": 0.0,
+    "mass_utility": 0.05273278488083631,
+    "diversity": 0.554945054945055
+  },
+  {
+    "method": "graph_retrieval",
+    "validity": 1.0,
+    "constraint_satisfaction": 0.3070923779517514,
+    "novelty": 0.0,
+    "target_family": 0.0,
+    "mass_utility": 0.5278190443832919,
+    "diversity": 0.532967032967033
+  },
+  {
+    "method": "rule_based",
+    "validity": 1.0,
+    "constraint_satisfaction": 0.18578102625934925,
+    "novelty": 0.0,
+    "target_family": 0.0,
+    "mass_utility": 0.0070065719923384055,
+    "diversity": 0.8846153846153846
+  },
+  {
+    "method": "string_retrieval",
+    "validity": 1.0,
+    "constraint_satisfaction": 0.5942028514830713,
+    "novelty": 0.0,
+    "target_family": 0.0,
+    "mass_utility": 0.01993967239073522,
+    "diversity": 0.5439560439560439
+  }
+]

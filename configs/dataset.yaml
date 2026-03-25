@@ -1,0 +1,4 @@
+source_dir: /home/qiang/datasets/GlycoShape
+processed_dir: data/processed
+split_strategy: family_aware
+minimum_records_per_family: 1

@@ -1,0 +1,33 @@
+[project]
+name = "polymimic"
+version = "0.1.0"
+description = "Constraint-aware polysaccharide-inspired generation experiments"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "scikit-learn>=1.5",
+  "networkx>=3.2",
+  "pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+  "pandas-stubs>=2.2",
+  "pyright>=1.1.390",
+  "pytest>=8.3",
+  "ruff>=0.11",
+]

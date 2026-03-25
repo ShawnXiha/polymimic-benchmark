@@ -1,0 +1,215 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[numbers]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\input{skills/paper-writing/assets/table-style.tex}
+
+\newcommand{\method}{\texttt{family\_representation}}
+\newcommand{\baseline}{\texttt{constraint\_aware}}
+
+\title{Constraint-Aware Generation and Evaluation of Polysaccharide-Inspired Candidates}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+	Polysaccharides are structurally rich biomacromolecules whose branching patterns, compositions, and motifs make computational generation difficult to control and evaluate. Recent glycan machine learning has improved representation learning and prediction, but reproducible benchmark settings for controllable polysaccharide-inspired generation remain limited~\citep{thomes2021glycowork,burkholz2021sweetnet,xu2024glycanml}. We present a reproducible benchmark-and-case-study pipeline for generating \emph{computational} polysaccharide-inspired candidates under explicit structural constraints. Our framework combines a unified representation layer, deterministic structural validation, family-aware data splits, and a constraint-aware generator that targets family and branching signals. On the benchmark, the final generator improves constraint satisfaction from $0.6056$ to $0.8690$ and target-family controllability from $0.0000$ to $0.6978$ relative to the strongest tuned retrieval-and-reranking baseline, while maintaining novelty and diversity. Controlled ablations show that family conditioning is essential, and a branch-sensitive follow-up metric reveals that branch conditioning contributes even when aggregate metrics initially appear flat. We deliberately bound our claims to structural/statistical mimicry and computational candidate generation; bounded utility remains secondary and exposes an unresolved trade-off. All main artifacts are script-regenerated from the repository, positioning the work as both a benchmark/resource contribution and a case study in constraint-aware glycan generation.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Polysaccharides are structurally diverse biomacromolecules whose branching patterns, compositions, and recurring motifs strongly influence their behavior, yet these same properties make them difficult to represent, generate, and evaluate computationally~\citep{dellbianco2020materials,ghadban2013glycopolymer,withers2021sequence}. Recent glycan machine learning has improved representation learning, classification, and prediction~\citep{thomes2021glycowork,burkholz2021sweetnet,xu2024glycanml,joeres2024gifflar}, but \emph{constraint-aware generation} for polysaccharide-inspired candidates remains underdeveloped. This gap matters because many realistic use cases do not ask for arbitrary molecular creativity; instead, they require candidates that satisfy explicit structural requirements while remaining novel, diverse, and non-trivial relative to known libraries.
+
+A central challenge is that the task becomes weakly defined if framed too broadly. Generic molecular generation metrics do not determine whether a candidate is meaningfully polysaccharide-inspired, and broad biological claims without wet-lab evidence invite justified skepticism. We therefore narrow the problem deliberately. In this paper, ``mimicry'' refers to \emph{structural/statistical resemblance} to curated target families under explicit rules, not biological equivalence or efficacy. This narrower framing yields a more defensible and reproducible benchmark.
+
+The technical difficulty is threefold. First, polysaccharide structure is awkward to encode because branched glycans are not naturally captured by standard linear molecular formats, even though sequence and graph representations have both proved useful for glycan learning~\citep{herget2008glycoct,tomono2019glycanformatconverter,burkholz2021sweetnet}. Second, syntactic validity alone is insufficient: a candidate may be parsable as a string or graph while still violating polysaccharide-specific composition or branching expectations. Third, evaluation can become circular or misleading if generation rules and benchmark metrics collapse onto the same signals, or if family leakage makes apparent gains untrustworthy~\citep{polykovskiy2020moses,brown2019guacamol,grant2021benchmarking}.
+
+We address this problem by treating polysaccharide-inspired generation as a \emph{constraint-aware structured search problem}. Our pipeline combines a unified representation layer, deterministic structure validation, family-aware splitting, a constraint-aware generator, and an evaluation suite tailored to validity, controllability, novelty, diversity, and bounded utility. Rather than promising biological discovery, our goal is to generate computational candidates that are structurally plausible, controllable, reproducible, and useful enough to support downstream hypothesis generation.
+
+Our contributions are as follows:
+\begin{itemize}[leftmargin=*,nosep]
+	\item We introduce a reproducible benchmark pipeline for polysaccharide-inspired candidate generation with canonical string and graph-aligned representations.
+	\item We present a constraint-aware generation method with explicit family and branching control signals.
+	\item We define an evaluation suite that includes validity, constraint satisfaction, target-family control, novelty/diversity, sanity audits, and bounded secondary utility.
+	\item We release a script-regenerated repository in which the main tables and ablations can be reproduced end-to-end.
+\end{itemize}
+
+Our scope is intentionally narrow. We target \emph{computational candidate generation} under structural/statistical constraints. We do not claim wet-lab validation, functional mimicry, or full physicochemical realism. Within this bounded setting, however, we show that explicit structural control materially improves controllability relative to matched retrieval-style baselines.
+
+\section{Related Work}
+\label{sec:related-work}
+
+\paragraph{Glycan machine learning.}
+The recent glycan ML literature has demonstrated that glycan-specific representations can support strong predictive models. \citet{thomes2021glycowork} established a practical Python ecosystem for glycan data science, while \citet{burkholz2021sweetnet} showed that graph neural networks can learn useful glycan representations. More recent work has extended this direction through higher-order message passing and benchmark development~\citep{joeres2024gifflar,xu2024glycanml,tanaka2025glycangt}. However, these works focus primarily on representation learning and prediction rather than controllable generation.
+
+\paragraph{Molecular and graph generation.}
+Constraint-aware generation is well studied in small-molecule settings, including junction-tree models, autoregressive graph flows, diffusion approaches, and explicitly constrained latent-variable generators~\citep{jin2018jtvae,shi2020graphaf,vincent2023digress,liu2018constrainedvae}. Benchmark suites such as MOSES and GuacaMol helped standardize validity, novelty, and distributional evaluation in that domain~\citep{polykovskiy2020moses,brown2019guacamol}. Our work draws on the evaluation mindset of these benchmarks, but targets a different object class with different structural control needs.
+
+\paragraph{Polymer and glycopolymer design.}
+Polymer informatics and polymer generation have recently matured through open-source pipelines and generative representations~\citep{mohanty2024polymerpipeline,schneider2024gbigsmiles,jain2025polygen}. In parallel, the chemistry literature has highlighted the practical difficulty and importance of synthetic polysaccharides and glycopolymers~\citep{dellbianco2020materials,ghadban2013glycopolymer,withers2021sequence}. These lines of work motivate our problem setting because they foreground repeat-unit control, topology, and family-specific structure as first-class design axes. However, they do not directly provide a reproducible benchmark for branch-aware, family-conditioned polysaccharide-inspired generation under held-out family evaluation.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Overview}
+\label{sec:method-overview}
+
+Our framework uses a hierarchical-decoupling design with four stages: (i) canonical representation and data preparation, (ii) constraint specification, (iii) two-stage generation with \emph{composition prediction} followed by \emph{topology assembly}, and (iv) evaluation and selection. Figure~\ref{fig:method-overview} summarizes the pipeline from known polysaccharide records to ranked candidate outputs.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\columnwidth]{figures/method-overview-placeholder.pdf}
+	\caption{Overview of the constraint-aware polysaccharide-inspired generation framework, from curated polysaccharide records through canonical representation, constraint encoding, controlled generation, and validation-driven selection.}
+	\label{fig:method-overview}
+\end{figure}
+
+The design principle is to make each component measurable and ablatable. The representation layer provides a stable interface over heterogeneous glycan records. The constraint layer converts target structural requirements into explicit control signals. The generator produces candidates under those signals rather than relying on post-hoc filtering alone. Finally, the evaluation layer measures not only syntactic validity, but also family-aware controllability, novelty, diversity, and bounded utility.
+
+\subsection{Canonical Representation Layer}
+\label{sec:representation}
+
+We preprocess curated polysaccharide records into aligned string and graph-oriented views. Each record stores a canonical glycan string, a family label, composition-derived components, branch count, length, mass, and motif annotations. This representation serves two purposes. First, it gives the generator a stable conditioning interface across examples. Second, it makes benchmark artifacts reproducible by ensuring that all downstream scripts operate on the same normalized fields.
+
+The representation layer is motivated by the fact that raw glycan data is heterogeneous and difficult to compare directly. Canonical glycan notations and conversion layers have long been recognized as necessary infrastructure for carbohydrate informatics~\citep{herget2008glycoct,tomono2019glycanformatconverter}. We build on this insight by using a unified record format that supports both graph-like and string-like views, which also aligns with glycan ML practice in glycowork and SweetNet-style modeling~\citep{thomes2021glycowork,burkholz2021sweetnet}.
+
+\subsection{Constraint-Aware Generation}
+\label{sec:generation}
+
+The benchmark task is \emph{constraint-conditioned generation}: given target structural signals such as family, composition, branching, and motifs, produce a candidate that satisfies those signals while remaining non-trivial relative to the training library. Our final generator, \method, constructs candidates directly from family-conditioned representations rather than relying on retrieval followed by post-hoc reranking.
+
+The motivation for this design comes from Stage~2 of our pipeline. Multi-seed reranker tuning improved stability but failed to recover held-out family control, indicating that the bottleneck was representational and generative rather than parametric. The final method therefore moves control signals into generation itself. Conceptually, this design is closer in spirit to constrained molecular generation than to pure retrieval baselines~\citep{liu2018constrainedvae,jin2018jtvae,shi2020graphaf}.
+
+An initial generator variant, \texttt{family\_aware\_prototype}, uses a simpler token-level rewrite strategy. A later variant, \method, uses an explicit family representation that better aligns generated candidates with target family structure. This difference is important experimentally because it separates ``novel generation'' from ``effective controlled generation.''
+
+\subsection{Validation and Evaluation}
+\label{sec:evaluation}
+
+We use deterministic validation and evaluation to reduce benchmark ambiguity. The validation layer checks structural legality and interpretable rule compliance, while the metric suite reports validity, constraint satisfaction, target-family controllability, novelty, diversity, mass utility, branch accuracy, and sanity-audit statistics such as self-retrieval and overlap behavior. Our design follows the general lesson from molecular generation benchmarking that evaluation should mix quality, novelty, and robustness checks rather than rely on a single summary number~\citep{polykovskiy2020moses,brown2019guacamol,preuer2018fcd,grant2021benchmarking,degraaf2024molscore}.
+
+A key methodological lesson from our Stage~4 diagnostic loop is that benchmark sensitivity matters. Branch conditioning initially appeared ineffective because the original aggregate metrics were blind to branch-count fidelity. We therefore added a direct branch-sensitive metric,
+\begin{equation}
+	\text{branch\_accuracy} = \frac{1}{1 + |\text{query branch count} - \text{candidate branch count}|},
+\end{equation}
+without changing the generator. This keeps the evaluation suite aligned with the factors we claim to control.
+
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Experimental Setup}
+\label{sec:exp-setup}
+
+We evaluate \textbf{constraint-aware generation of polysaccharide-inspired candidates} under a benchmark setting designed for \textbf{structural/statistical mimicry}, rather than biological efficacy. The benchmark is constructed from curated GlycoShape-derived records processed into canonical string and graph-aligned representations, with script-generated train/validation/test splits containing 584/182/117 examples respectively. Each example includes a canonical glycan string, family label, composition-derived components, branch count, length, mass, and motif annotations. To improve benchmark trustworthiness, the pipeline also reports multi-seed summaries, family-aware control reports, and sanity-audit artifacts that expose duplication, leakage, and branch-sensitivity issues instead of hiding them behind a single aggregate score.
+
+We compare against several matched baseline families: a \textbf{rule-based sampler} as a structured floor, \textbf{string retrieval} and \textbf{graph retrieval} baselines as representation-centric comparators, and a \textbf{constraint-aware reranking} baseline that applies post-hoc structural scoring to retrieved candidates. This baseline set is important because it separates \emph{true in-generation control} from \emph{retrieve-then-filter} behavior. On top of these baselines, we evaluate two proposed generators: an initial \textbf{family-aware prototype} and the final \textbf{family-representation} method.
+
+We report \textbf{validity}, \textbf{constraint satisfaction}, \textbf{novelty}, \textbf{diversity}, and \textbf{target-family controllability} as the main metrics. We also report \textbf{mass utility} as a bounded secondary utility-oriented score, while avoiding strong claims about downstream biological usefulness. After the Stage~4 diagnostic loop, we additionally report \textbf{branch accuracy} to quantify alignment between generated candidates and requested branch-count signals. All main comparisons are evaluated across three seeds $(7, 13, 29)$.
+
+\subsection{Main Results (RQ1)}
+\label{sec:main-results}
+
+Table~\ref{tab:main-results} compares the proposed method against matched baselines. The strongest tuned baseline, \baseline, reaches a constraint satisfaction score of $0.6056 \pm 0.0010$ but fails entirely on held-out family control with target-family score $0.0000$. In contrast, the final \method\ method achieves constraint satisfaction $0.8690$ and target-family controllability $0.6978$, while maintaining novelty $1.0000$ and diversity $1.0000$. This result shows that the main gain does not come from additional reranking calibration, but from moving to an explicitly conditioned generator.
+
+\begin{table*}[t]
+	\centering
+	\caption{Main comparison on the polysaccharide-inspired generation benchmark. Higher is better for all metrics shown.}
+	\label{tab:main-results}
+	\begin{tabular}{lcccccc}
+		\toprule
+		Method                       & Validity$\uparrow$ & Constraint Sat.$\uparrow$ & Novelty$\uparrow$ & Diversity$\uparrow$ & Target Family$\uparrow$ & Mass Utility$\uparrow$ \\
+		\midrule
+		Rule-based sampler           & 1.0000             & 0.1875                    & 0.0000            & 0.8516              & 0.0000                  & 0.0074                 \\
+		String retrieval             & 1.0000             & 0.5942                    & 0.0000            & 0.5440              & 0.0000                  & 0.0199                 \\
+		Graph retrieval              & 1.0000             & 0.3071                    & 0.0000            & 0.5330              & 0.0000                  & \second{0.5278}        \\
+		Constraint-aware reranking   & 1.0000             & \second{0.6056}           & 0.0000            & 0.5733              & 0.0000                  & 0.0946                 \\
+		Family-aware prototype       & 1.0000             & 0.2173                    & \best{1.0000}     & \best{1.0000}       & 0.0000                  & 0.0123                 \\
+		\midrule
+		Family-representation (ours) & \best{1.0000}      & \best{0.8690}             & \best{1.0000}     & \best{1.0000}       & \best{0.6978}           & 0.0114                 \\
+		\bottomrule
+	\end{tabular}
+\end{table*}
+
+Based on Table~\ref{tab:main-results}, we make four observations:
+\begin{itemize}[leftmargin=*,nosep]
+	\item \textbf{\method\ substantially improves controllability over retrieval-style baselines.} Relative to the tuned \baseline\ baseline, it improves constraint satisfaction from $0.6056$ to $0.8690$ and target-family controllability from $0.0000$ to $0.6978$.
+
+	\item \textbf{\method\ preserves novelty and diversity while improving control.} Unlike the retrieval baselines, which have novelty $0.0000$, the proposed generator reaches novelty $1.0000$ and diversity $1.0000$.
+
+	\item \textbf{The performance gain is architectural rather than purely parametric.} Stage~2 already produced a stable reranking baseline with low seed variance, so the Stage~3 improvement cannot be attributed to favorable hyperparameters alone.
+
+	\item \textbf{Mass utility remains the primary unresolved trade-off.} Although \method\ is strongest on the control-oriented metrics, its mass utility remains low ($0.0114$) relative to the tuned baseline ($0.0946$).
+\end{itemize}
+
+\subsection{Ablation Study (RQ2)}
+\label{sec:ablation}
+
+We next test whether the main components of the proposed generator are individually necessary. Table~\ref{tab:ablation} reports the Stage~4 ablation results.
+
+\begin{table*}[t]
+	\centering
+	\caption{Core ablation study for the proposed generator. Higher is better for all metrics shown. \texttt{mass\_query} is diagnostic-only because it uses privileged target-side mass information.}
+	\label{tab:ablation}
+	\begin{tabular}{lccccccc}
+		\toprule
+		Configuration                  & Validity$\uparrow$ & Constraint Sat.$\uparrow$ & Target Family$\uparrow$ & Branch Acc.$\uparrow$ & Novelty$\uparrow$ & Diversity$\uparrow$ & Mass Utility$\uparrow$ \\
+		\midrule
+		Family-representation (full)   & \best{1.0000}      & \best{0.8690}             & \best{0.6978}           & \best{1.0000}         & \best{1.0000}     & \best{1.0000}       & 0.0114                 \\
+		w/o family conditioning        & 1.0000             & 0.1841                    & 0.0037                  & 0.9681                & 1.0000            & 1.0000              & 0.0114                 \\
+		w/o branch conditioning        & 1.0000             & 0.8690                    & 0.6978                  & 0.7253                & 1.0000            & 1.0000              & 0.0114                 \\
+		Diagnostic mass-query variant  & 1.0000             & 0.8690                    & 0.6978                  & \best{1.0000}         & 1.0000            & 1.0000              & \best{1.0000}          \\
+		Earlier family-aware prototype & 1.0000             & 0.2173                    & 0.0000                  & 0.6766                & 1.0000            & 1.0000              & 0.0123                 \\
+		\bottomrule
+	\end{tabular}
+\end{table*}
+
+The most decisive ablation is \textbf{removing family conditioning}. The variant \texttt{family\_representation\_no\_family} reduces constraint satisfaction from $0.8690$ to $0.1841$ and target-family controllability from $0.6978$ to $0.0037$. This confirms that explicit family conditioning is a core causal mechanism behind the control gains observed in the main comparison.
+
+We also evaluate a \textbf{mass-query diagnostic} variant, \texttt{family\_representation\_mass\_query}, which copies the query-side mass into the generated candidate record. This variant raises mass utility to $1.0000$ while leaving the structural metrics unchanged. We do \emph{not} count this as a fair main-method result, because it uses privileged target-side information unavailable to a real generator. Instead, we use it diagnostically to show that the mass-utility bottleneck lies in mass assignment rather than in family control.
+
+The branching ablation required an additional diagnostic step. In the initial Stage~4 pass, removing branch conditioning produced no change in the reported aggregate metrics. Rather than concluding that branch conditioning was irrelevant, we ran a one-variable-at-a-time diagnostic loop and found that the generator outputs already differed on real validation queries, while the original metric set did not directly score branching fidelity. We therefore added a branch-sensitive metric without changing the generator itself. Under this direct metric, the full \method\ method achieves branch accuracy $1.0000$, whereas \texttt{family\_representation\_no\_branch} drops to $0.7253$. This confirms that the initial null ablation was caused by \textbf{evaluation blindness}, not by ineffective branch control.
+
+\subsection{Failure Analysis and Scope Boundaries (RQ3)}
+\label{sec:failure-analysis}
+
+Our results support a narrow but defensible claim: explicit structural constraints improve the generation of \textbf{computational polysaccharide-inspired candidates} under a reproducible benchmark. They do not support claims of biological realism, wet-lab validity, or functional equivalence. We therefore bound the paper's scope to computational candidate generation and evaluation.
+
+The most important remaining weakness is the \textbf{utility trade-off}. The proposed method improves validity and controllability, but it does not yet achieve strong bounded utility performance unless privileged target information is injected diagnostically. A representative failure mode is therefore not invalid syntax, but rather \emph{high structural control with weak utility calibration}. This failure case should be shown explicitly in a qualitative figure or supplementary example.
+
+More broadly, the branching ablation demonstrates that flat ablation outcomes should not be interpreted naively when the benchmark lacks a direct metric for the manipulated factor. In our setting, composition- and family-based summaries were insufficient proxies for topology. After adding \texttt{branch\_accuracy}, the Stage~4 results support both family-conditioning and branch-conditioning as measurable contributors, while still exposing mass utility as an unresolved trade-off.
+
+\subsection{Reproducibility}
+\label{sec:reproducibility}
+
+All Stage~1--4 artifacts are script-generated from the repository, including dataset preparation, multi-seed benchmark execution, Stage~3 method comparisons, Stage~4 ablation outputs, and experiment logs. We report three-seed summaries for the main quantitative comparisons and preserve trajectory records and experiment-memory files for the diagnostic steps that shaped the final benchmark. This design is intentional: the paper is meant to function not only as a case study in constraint-aware generation, but also as a \textbf{reproducible benchmark/resource contribution} for future glycan and polysaccharide generation research.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented a reproducible benchmark and case-study pipeline for constraint-aware generation of polysaccharide-inspired candidates. By framing mimicry narrowly as structural/statistical resemblance under explicit rules, we showed that explicit family- and branch-aware conditioning improves controllability relative to matched retrieval-style baselines. The final generator substantially improves constraint satisfaction and held-out family control while preserving novelty and diversity, and the Stage~4 ablations clarify which control signals are causally responsible for these gains.
+
+Beyond the method itself, an important outcome of this work is methodological. The benchmark had to be refined during development: a flat branch ablation initially suggested that branch conditioning was ineffective, but a diagnostic loop revealed that the true problem was evaluation blindness. This result reinforces the value of treating benchmark design as a first-class research contribution rather than a passive reporting layer.
+
+\paragraph{Limitation.}
+Our conclusions are restricted to \emph{computational} candidate generation and benchmarked structural/statistical control. The current pipeline does not establish biological efficacy, physicochemical realism, or wet-lab validity. In addition, the strongest control-oriented model still exhibits weak bounded utility performance on the current mass-based secondary metric, indicating that practical downstream usefulness remains only partially solved.
+
+\paragraph{Future Work.}
+Future work should strengthen non-circular utility evaluation, extend the benchmark to harder held-out structural families and motif regimes, and explore richer topology-sensitive scoring beyond branch count alone. We also expect the released pipeline to serve as a useful starting point for future glycan and polysaccharide generation studies that require reproducibility, controllability, and honest scope boundaries.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

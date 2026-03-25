@@ -1,0 +1,57 @@
+{
+  "package_name": "Polysaccharide-mimicry publisher data package",
+  "package_root": "data",
+  "language_support": [
+    "English",
+    "Chinese"
+  ],
+  "sections": {
+    "raw_data": {
+      "included_directly": false,
+      "canonical_source_dir": "/home/qiang/datasets/GlycoShape",
+      "inventory_file": "raw/source_inventory.json",
+      "documentation": [
+        "raw/README_EN.md",
+        "raw/README_ZH.md"
+      ],
+      "description": "Provenance and inventory for the original GlycoShape structural archives."
+    },
+    "processed_data": {
+      "included_directly": true,
+      "documentation": [
+        "processed/README_EN.md",
+        "processed/README_ZH.md"
+      ],
+      "files": [
+        "processed/dataset_metadata.json",
+        "processed/records.jsonl",
+        "processed/train.jsonl",
+        "processed/validation.jsonl",
+        "processed/test.jsonl"
+      ],
+      "description": "Canonical training, validation, and test splits used by the experiments."
+    },
+    "methods": {
+      "documentation": [
+        "methods/README_EN.md",
+        "methods/README_ZH.md"
+      ],
+      "description": "Procedures for structural constraint extraction, sequence encoding, and experimental protocols."
+    },
+    "results": {
+      "documentation": [
+        "results/README_EN.md",
+        "results/README_ZH.md"
+      ],
+      "summary_files": [
+        "results/stage_summary.json",
+        "results/file_index.json"
+      ],
+      "description": "Benchmark metrics and summary findings. The summary_files are the canonical source for publication tables and plots."
+    }
+  },
+  "publication_summary_sources": [
+    "results/stage_summary.json",
+    "results/file_index.json"
+  ]
+}

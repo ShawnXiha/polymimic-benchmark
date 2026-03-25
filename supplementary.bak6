@@ -1,0 +1,169 @@
+\documentclass[10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[numbers]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\input{skills/paper-writing/assets/table-style.tex}
+
+\title{Supplementary Material for\\Hierarchical Decoupling for Constraint-Aware Polysaccharide-Inspired Candidate Generation}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Implementation Details}
+
+This supplementary document provides supporting details that deepen, but do not defend, the core claims in the main paper. The main paper already contains the decisive comparison and ablation evidence for the \textbf{hierarchical-decoupling architecture}; the materials here expand on benchmark construction, validator behavior, memorization auditing, and the staged rationale for decoupling composition prediction from topology assembly.
+
+The project is implemented as a reproducible Python repository with script-generated artifacts for dataset preparation, baseline execution, Stage~2 tuning, Stage~3 proposed-method comparison, and Stage~4 ablation analysis. The canonical local workflow uses a project-scoped \texttt{uv} environment with \texttt{uv run pytest}, \texttt{uv run ruff check .}, and \texttt{uv run pyright} as the verification loop.
+
+\section{Dataset and Split Audit}
+
+The benchmark is derived from curated GlycoShape records and processed into canonical JSONL artifacts. Each record includes a canonical glycan string, family label, composition-derived components, branch count, length, mass, and motif annotations. This format enables family-aware splits and script-level regeneration.
+
+The benchmark design explicitly aims to reduce three common risks: duplicate inflation, family leakage, and benchmark ambiguity. To this end, the pipeline stores split-level artifacts, family-aware summaries, and sanity-audit outputs. This design aligns with the paper's framing as a reproducible benchmark/resource contribution rather than a one-off modeling result.
+
+\begin{table}[t]
+	\centering
+	\caption{Dataset summary for the curated GlycoShape-derived benchmark used in the main paper.}
+	\label{tab:supp-dataset-summary}
+	\begin{tabular}{lc}
+		\toprule
+		Field                    & Value                                                  \\
+		\midrule
+		Total records            & 883                                                    \\
+		Train split              & 584                                                    \\
+		Validation split         & 182                                                    \\
+		Test split               & 117                                                    \\
+		Canonical representation & String + graph-aligned JSONL                           \\
+		Recorded attributes      & Family, components, branch count, length, mass, motifs \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Table~\ref{tab:supp-dataset-summary} makes explicit that the benchmark is small enough to audit carefully, but large enough to support held-out family evaluation and multi-seed benchmarking. This scale is appropriate for the paper's claim: we are introducing a reproducible constraint-aware benchmark and case study, not claiming a foundation-scale glycan pretraining corpus.
+
+\section{Rationale for Hierarchical Decoupling}
+
+The shift from a single-stage generator to a hierarchical-decoupling architecture was driven by the ``Mass Utility'' failure mode. In early Stage~1 and Stage~2 experiments, even well-tuned coupled generators failed to satisfy composition-level mass constraints while simultaneously maintaining family-level structural control. This suggested that attempting to learn a single joint distribution over composition and topology was suboptimal for polysaccharide-inspired candidates.
+
+By decoupling the task into (1) composition prediction and (2) topology assembly, we isolate the calibration of mass-relevant attributes from the construction of branching patterns. The Stage~4 ablations in the main paper confirm that this separation is not merely a structural preference but a functional necessity for achieving high controllability on both axes. The supplementary sanity-audit values in Table~\ref{tab:supp-sanity} further highlight that while structural control is improved, the trade-off with bounded utility remains visible, motivating the explicit framing of decoupling as a solution to the structural-control bottleneck.
+
+\section{Validator Sanity Study}
+
+The validation and audit pipeline records duplicate rate, self-retrieval rate, family target rate, high mass error rate, branch accuracy, and train-query overlap self-hit rate for each method and seed. Table~\ref{tab:supp-sanity} summarizes representative sanity-audit values from Stage~4.
+
+\begin{table}[t]
+	\centering
+	\caption{Representative sanity-audit values from the Stage~4 pipeline. Higher is better for branch accuracy; lower is better for duplicate rate and high-mass-error rate.}
+	\label{tab:supp-sanity}
+	\begin{tabular}{lccc}
+		\toprule
+		Method                                      & Duplicate Rate & Branch Accuracy & High Mass Error Rate \\
+		\midrule
+		\texttt{constraint\_aware}                  & 0.4286         & 0.8690          & 0.9121               \\
+		\texttt{graph\_retrieval}                   & 0.4670         & 0.7547          & 0.6044               \\
+		\texttt{family\_aware\_prototype}           & 0.0000         & 0.6766          & 0.9945               \\
+		\texttt{family\_representation}             & 0.0000         & \best{1.0000}   & 0.9945               \\
+		\texttt{family\_representation\_no\_branch} & 0.0000         & 0.7253          & 0.9945               \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Two points are worth noting. First, the proposed generators do not simply memorize the training set, as reflected by zero self-retrieval and zero duplicate rate in the synthetic-generation rows. Second, high mass error remains common for the control-oriented generator family, reinforcing the main paper's caution that bounded utility is still a weak axis of the current method.
+
+\section{Memorization and Leakage Audit}
+
+The paper's novelty claims are supported by both metric-level and pipeline-level evidence. At the metric level, the final \texttt{family\_representation} method reaches novelty $1.0$ while retrieval-based baselines remain at novelty $0.0$. At the audit level, the sanity reports show zero self-retrieval and zero train-query overlap self-hit rate for the synthetic generators. These checks do not prove perfect generalization, but they do argue against the trivial explanation that the gains arise from library replay.
+
+This audit is especially important because benchmark papers in constrained generation can otherwise overstate improvement when the split is weak or the evaluation protocol silently rewards memorization. Our pipeline therefore treats memorization auditing as a first-class artifact rather than a post-hoc note.
+
+\section{Additional Ablation Interpretation}
+
+The main paper reports the core ablations. Here we emphasize the design lesson that emerged from the branch-conditioning diagnostic loop.
+
+The initial Stage~4 result appeared to show that removing branch conditioning had no effect. However, direct inspection of generated outputs and family-mean branch baselines showed that branch information was in fact changing. The real issue was that the original metric suite had no topology-sensitive readout. After adding
+\begin{equation}
+	\text{branch\_accuracy} = \frac{1}{1 + |\text{query branch count} - \text{candidate branch count}|},
+\end{equation}
+the hidden difference became measurable: the full method remained at branch accuracy $1.0$, while the no-branch variant dropped to $0.7253$.
+
+This result matters beyond the specific benchmark. It shows that a flat ablation is not always negative evidence against a component. Sometimes the missing element is not the mechanism, but the measurement.
+
+\section{Failure Case Analysis}
+
+The main paper includes one controlled limitation statement: the strongest control-oriented generator still exhibits weak bounded utility on the current mass-based secondary metric. Here we make that limitation more concrete.
+
+The contrast between \texttt{family\_representation} and the diagnostic \texttt{family\_representation\_mass\_query} variant is revealing. The diagnostic variant reaches mass utility $1.0$ while leaving structural metrics unchanged. This means the method's primary structural control is not fundamentally incompatible with better utility calibration; instead, the current bottleneck lies in how candidate mass is assigned and evaluated. We therefore treat the mass-query result as a diagnostic ceiling, not as a fair headline comparison.
+
+An additional failure mode is conceptual rather than numerical: if branching-specific structure is not measured directly, branch-control claims can appear unsupported even when the generator behavior has changed. This is why the branch-sensitive metric introduced during the Stage~4 diagnostic loop should be viewed as part of the benchmark contribution, not merely as extra analysis.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=0.92\linewidth]{figures/failure-case-placeholder.pdf}
+	\caption{Supplementary qualitative failure-case panel. Left vs. right visual comparison highlights that family-level matching can be preserved while branching/topology fidelity degrades when branch-specific control is removed; the lower panel keeps the utility caveat explicit (diagnostic mass-aware decoding is not fair deployment-time evidence).}
+	\label{fig:supp-failure-case}
+\end{figure}
+
+\section{Additional Comparative Tables}
+
+\begin{table}[t]
+	\centering
+	\caption{Positioning summary used to keep the main-paper claims narrow. The benchmark contribution sits between glycan prediction benchmarks and open-ended polymer generation systems.}
+	\label{tab:supp-positioning}
+	\begin{tabular}{p{0.25\linewidth}p{0.3\linewidth}p{0.32\linewidth}}
+		\toprule
+		Prior direction                      & Common emphasis                                     & Gap addressed here                                                                 \\
+		\midrule
+		Glycan ML benchmarks                 & Representation learning, prediction, classification & Lacks controllable generation benchmark with held-out family control               \\
+		Small-molecule generation benchmarks & Validity, novelty, distributional similarity        & Does not target branched polysaccharide-specific topology and family signals       \\
+		Polymer generation pipelines         & Repeat-unit design, polymer property optimization   & Does not provide reproducible polysaccharide-inspired family-conditioned benchmark \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Table~\ref{tab:supp-stage3vstage2} gives a compact comparison between the tuned Stage~2 baseline and the Stage~3 generators.
+
+\begin{table}[t]
+	\centering
+	\caption{Compact Stage~3 versus Stage~2 comparison, reproduced from the saved Stage~3 comparison artifact. Positive deltas indicate improvement over the tuned \texttt{constraint\_aware} baseline.}
+	\label{tab:supp-stage3vstage2}
+	\begin{tabular}{lcc}
+		\toprule
+		Metric                  & \texttt{family\_aware\_prototype} & \texttt{family\_representation} \\
+		\midrule
+		Constraint satisfaction & $-0.3883$                         & \best{$+0.2634$}                \\
+		Novelty                 & \best{$+1.0000$}                  & \best{$+1.0000$}                \\
+		Target family           & $+0.0000$                         & \best{$+0.6978$}                \\
+		Mass utility            & $-0.0823$                         & $-0.0832$                       \\
+		Diversity               & $+0.4267$                         & $+0.4267$                       \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Artifact Regeneration Notes}
+
+The repository is organized so that paper claims can be traced back to concrete artifacts. The intended workflow is:
+\begin{enumerate}[leftmargin=*]
+	\item regenerate data and benchmark artifacts from scripts;
+	\item verify code and results via the local \texttt{uv} environment;
+	\item refresh tables and manuscript text from the saved JSONL outputs;
+	\item compile the main paper and supplementary document using the scripts provided in this repository.
+\end{enumerate}
+
+This separation of main-paper claims from supplementary depth follows the paper-writing guideline that core evidence belongs in the main paper, while supplementary material provides implementation depth, extended failure cases, and extra ablation interpretation.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

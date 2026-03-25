@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\begin{document}
+\begin{tikzpicture}[
+	node distance=8mm and 6mm,
+	box/.style={draw, rounded corners, align=center, minimum width=28mm, minimum height=10mm, fill=gray!10},
+	arrow/.style={-{Latex[length=2mm]}, thick}
+	]
+	\node[box] (data) {Known polysaccharide\\records};
+	\node[box, right=of data] (repr) {Canonical string\\+ graph views};
+	\node[box, right=of repr] (constraint) {Constraint encoder\\family / context};
+	\node[box, right=of constraint] (comp) {Stage 1:\\composition prediction};
+	\node[box, right=of comp] (topo) {Stage 2:\\topology assembly\\(branch / motif)};
+	\node[box, right=of topo] (eval) {Validator + benchmark\\selection};
+
+	\draw[arrow] (data) -- (repr);
+	\draw[arrow] (repr) -- (constraint);
+	\draw[arrow] (constraint) -- (comp);
+	\draw[arrow] (comp) -- (topo);
+	\draw[arrow] (topo) -- (eval);
+
+	\node[below=9mm of constraint, align=center] {Hierarchical-decoupling overview used in the current manuscript:\\composition prediction (Stage 1) followed by topology assembly (Stage 2).};
+\end{tikzpicture}
+\end{document}

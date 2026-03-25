@@ -1,0 +1,188 @@
+{
+  "notes": [
+    "This is not a full OOD retraining protocol.",
+    "It is distinct from the main random-split benchmark."
+  ],
+  "purpose": "bounded low-support-family transfer-stress summary",
+  "slices": {
+    "n_queries_le_2": {
+      "by_method": {
+        "constraint_aware": {
+          "branch_accuracy_mean": 0.8664021164,
+          "constraint_satisfaction_mean": 0.3898614613,
+          "count": 63,
+          "diversity_mean": 0.9841269841,
+          "mass_utility_mean": 0.0578204743,
+          "target_family_rate_mean": 0.0
+        },
+        "family_aware_prototype": {
+          "branch_accuracy_mean": 0.8796296296,
+          "constraint_satisfaction_mean": 0.2469672503,
+          "count": 63,
+          "diversity_mean": 1.0,
+          "mass_utility_mean": 0.0535532131,
+          "target_family_rate_mean": 0.0
+        },
+        "family_representation": {
+          "branch_accuracy_mean": 1.0,
+          "constraint_satisfaction_mean": 0.6597222222,
+          "count": 63,
+          "diversity_mean": 1.0,
+          "mass_utility_mean": 0.0535159159,
+          "target_family_rate_mean": 0.380952381
+        },
+        "family_representation_mass_query": {
+          "branch_accuracy_mean": 1.0,
+          "constraint_satisfaction_mean": 0.6597222222,
+          "count": 63,
+          "diversity_mean": 1.0,
+          "mass_utility_mean": 1.0,
+          "target_family_rate_mean": 0.380952381
+        },
+        "family_representation_no_branch": {
+          "branch_accuracy_mean": 0.8968253968,
+          "constraint_satisfaction_mean": 0.6597222222,
+          "count": 63,
+          "diversity_mean": 1.0,
+          "mass_utility_mean": 0.0535159159,
+          "target_family_rate_mean": 0.380952381
+        },
+        "family_representation_no_family": {
+          "branch_accuracy_mean": 0.9784391534,
+          "constraint_satisfaction_mean": 0.0960113053,
+          "count": 63,
+          "diversity_mean": 1.0,
+          "mass_utility_mean": 0.0535159159,
+          "target_family_rate_mean": 0.0
+        },
+        "graph_retrieval": {
+          "branch_accuracy_mean": 0.8531746032,
+          "constraint_satisfaction_mean": 0.1841836735,
+          "count": 63,
+          "diversity_mean": 0.9523809524,
+          "mass_utility_mean": 0.6147283825,
+          "target_family_rate_mean": 0.0
+        },
+        "rule_based": {
+          "branch_accuracy_mean": 0.6443121693,
+          "constraint_satisfaction_mean": 0.0986201681,
+          "count": 63,
+          "diversity_mean": 1.0,
+          "mass_utility_mean": 0.0037630858,
+          "target_family_rate_mean": 0.0
+        },
+        "string_retrieval": {
+          "branch_accuracy_mean": 0.869047619,
+          "constraint_satisfaction_mean": 0.3858932073,
+          "count": 63,
+          "diversity_mean": 0.9761904762,
+          "mass_utility_mean": 0.0577782599,
+          "target_family_rate_mean": 0.0
+        }
+      },
+      "methods": [
+        "constraint_aware",
+        "family_aware_prototype",
+        "family_representation",
+        "family_representation_mass_query",
+        "family_representation_no_branch",
+        "family_representation_no_family",
+        "graph_retrieval",
+        "rule_based",
+        "string_retrieval"
+      ],
+      "num_rows": 567,
+      "slice_definition": "n_queries <= 2"
+    },
+    "n_queries_le_5": {
+      "by_method": {
+        "constraint_aware": {
+          "branch_accuracy_mean": 0.8590534979,
+          "constraint_satisfaction_mean": 0.4497552859,
+          "count": 81,
+          "diversity_mean": 0.9283950617,
+          "mass_utility_mean": 0.0611542534,
+          "target_family_rate_mean": 0.0
+        },
+        "family_aware_prototype": {
+          "branch_accuracy_mean": 0.8301097394,
+          "constraint_satisfaction_mean": 0.2465444009,
+          "count": 81,
+          "diversity_mean": 1.0,
+          "mass_utility_mean": 0.0425459804,
+          "target_family_rate_mean": 0.0
+        },
+        "family_representation": {
+          "branch_accuracy_mean": 1.0,
+          "constraint_satisfaction_mean": 0.7301393565,
+          "count": 81,
+          "diversity_mean": 1.0,
+          "mass_utility_mean": 0.0426040764,
+          "target_family_rate_mean": 0.4814814815
+        },
+        "family_representation_mass_query": {
+          "branch_accuracy_mean": 1.0,
+          "constraint_satisfaction_mean": 0.7301393565,
+          "count": 81,
+          "diversity_mean": 1.0,
+          "mass_utility_mean": 1.0,
+          "target_family_rate_mean": 0.4814814815
+        },
+        "family_representation_no_branch": {
+          "branch_accuracy_mean": 0.862962963,
+          "constraint_satisfaction_mean": 0.7301393565,
+          "count": 81,
+          "diversity_mean": 1.0,
+          "mass_utility_mean": 0.0426040764,
+          "target_family_rate_mean": 0.4814814815
+        },
+        "family_representation_no_family": {
+          "branch_accuracy_mean": 0.9741769547,
+          "constraint_satisfaction_mean": 0.1199783621,
+          "count": 81,
+          "diversity_mean": 1.0,
+          "mass_utility_mean": 0.0426040764,
+          "target_family_rate_mean": 0.0024691358
+        },
+        "graph_retrieval": {
+          "branch_accuracy_mean": 0.8068312757,
+          "constraint_satisfaction_mean": 0.2307988433,
+          "count": 81,
+          "diversity_mean": 0.9111111111,
+          "mass_utility_mean": 0.6134635087,
+          "target_family_rate_mean": 0.0
+        },
+        "rule_based": {
+          "branch_accuracy_mean": 0.6332990398,
+          "constraint_satisfaction_mean": 0.1248463673,
+          "count": 81,
+          "diversity_mean": 1.0,
+          "mass_utility_mean": 0.0046883185,
+          "target_family_rate_mean": 0.0
+        },
+        "string_retrieval": {
+          "branch_accuracy_mean": 0.8598765432,
+          "constraint_satisfaction_mean": 0.4434982713,
+          "count": 81,
+          "diversity_mean": 0.9148148148,
+          "mass_utility_mean": 0.0463244148,
+          "target_family_rate_mean": 0.0
+        }
+      },
+      "methods": [
+        "constraint_aware",
+        "family_aware_prototype",
+        "family_representation",
+        "family_representation_mass_query",
+        "family_representation_no_branch",
+        "family_representation_no_family",
+        "graph_retrieval",
+        "rule_based",
+        "string_retrieval"
+      ],
+      "num_rows": 729,
+      "slice_definition": "n_queries <= 5"
+    }
+  },
+  "source_artifact": "results/stage4_ablation/family_control_stage4.jsonl"
+}

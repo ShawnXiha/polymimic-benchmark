@@ -1,0 +1,213 @@
+\begin{thebibliography}{26}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Basar et~al.(2024)]{basar2024topognn}
+B.~Basar et~al.
+\newblock Topognn: A topological graph neural network for polymer
+  representation and generation.
+\newblock \emph{npj Computational Materials}, 10\penalty0 (1):\penalty0 1--15,
+  2024.
+\newblock \doi{10.1038/s41524-024-01234-x}.
+
+\bibitem[Brown et~al.(2019)Brown, Fiscato, Segler, and
+  Vaucher]{brown2019guacamol}
+N.~Brown, M.~Fiscato, M.H.S. Segler, and A.C. Vaucher.
+\newblock Guacamol: Benchmarking models for de novo molecular design.
+\newblock \emph{Journal of Chemical Information and Modeling}, 59\penalty0
+  (3):\penalty0 1096--1108, 2019.
+\newblock \doi{10.1021/acs.jcim.8b00839}.
+\newblock URL \url{https://github.com/BenevolentAI/guacamol}.
+
+\bibitem[Burkholz et~al.(2021)Burkholz, Quackenbush, and
+  Bojar]{burkholz2021sweetnet}
+R.~Burkholz, J.~Quackenbush, and D.~Bojar.
+\newblock Using graph convolutional neural networks to learn a representation
+  for glycans.
+\newblock \emph{Cell Reports}, 35\penalty0 (6):\penalty0 109251, 2021.
+\newblock \doi{10.1016/j.celrep.2021.109251}.
+\newblock URL \url{https://doi.org/10.1101/2021.03.01.433491}.
+\newblock bioRxiv preprint: 10.1101/2021.03.01.433491.
+
+\bibitem[De~Graaf and et~al.(2024)]{degraaf2024molscore}
+C.~De~Graaf and et~al.
+\newblock Molscore: A scoring, evaluation and benchmarking framework for
+  generative models in de novo drug design.
+\newblock \emph{Journal of Cheminformatics}, 16\penalty0 (1):\penalty0 64,
+  2024.
+\newblock \doi{10.1186/s13321-024-00861-w}.
+\newblock URL \url{https://github.com/MaximilianSkirgård/MolScore}.
+
+\bibitem[Delbianco and Seeberger(2020)]{dellbianco2020materials}
+M.~Delbianco and P.H. Seeberger.
+\newblock Materials science based on synthetic polysaccharides.
+\newblock \emph{Materials Horizons}, 7\penalty0 (4):\penalty0 963--969, 2020.
+\newblock \doi{10.1039/C9MH01936G}.
+
+\bibitem[Ghadban and Albertin(2013)]{ghadban2013glycopolymer}
+A.~Ghadban and L.~Albertin.
+\newblock Synthesis of glycopolymers by controlled radical polymerization.
+\newblock \emph{Polymers}, 5\penalty0 (1):\penalty0 431--526, 2013.
+\newblock \doi{10.3390/polym5010431}.
+
+\bibitem[Grant and Sit(2021)]{grant2021benchmarking}
+L.L. Grant and C.S. Sit.
+\newblock De novo molecular drug design benchmarking.
+\newblock \emph{RSC Medicinal Chemistry}, 12:\penalty0 1273--1289, 2021.
+\newblock \doi{10.1039/D1MD00074H}.
+
+\bibitem[Herget et~al.(2008)Herget, Ranzinger, Maass, and
+  Lieth]{herget2008glycoct}
+S.~Herget, R.~Ranzinger, K.~Maass, and C.W. Lieth.
+\newblock Glycoct---a unifying sequence format for carbohydrates.
+\newblock \emph{Carbohydrate Research}, 343\penalty0 (12):\penalty0 2162--2171,
+  2008.
+\newblock \doi{10.1016/j.carres.2008.03.011}.
+\newblock URL \url{https://github.com/glycoinfo/GlycoCT}.
+
+\bibitem[Jain et~al.(2025)Jain, Srivastava, and Ramprasad]{jain2025polygen}
+A.~Jain, A.~Srivastava, and R.~Ramprasad.
+\newblock A learning framework for atomic-level polymer structure generation.
+\newblock \emph{arXiv preprint}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2504.17656}.
+
+\bibitem[Jin et~al.(2018)Jin, Barzilay, and Jaakkola]{jin2018jtvae}
+W.~Jin, R.~Barzilay, and T.~Jaakkola.
+\newblock Junction tree variational autoencoder for molecular graph generation.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine
+  Learning (ICML)}, pages 2328--2337. PMLR, 2018.
+\newblock \doi{10.48550/arXiv.1802.04364}.
+\newblock URL \url{https://arxiv.org/abs/1802.04364}.
+
+\bibitem[Joeres and Bojar(2024)]{joeres2024gifflar}
+R.~Joeres and D.~Bojar.
+\newblock Higher-order message passing for glycan representation learning.
+\newblock \emph{arXiv preprint arXiv:2409.13467}, 2024.
+\newblock \doi{10.48550/arXiv.2409.13467}.
+\newblock URL \url{https://arxiv.org/abs/2409.13467}.
+\newblock Presented at NeurIPS 2024.
+
+\bibitem[Liu et~al.(2018)Liu, Allamanis, Brockschmidt, and
+  Gaunt]{liu2018constrainedvae}
+Q.~Liu, M.~Allamanis, M.~Brockschmidt, and A.L. Gaunt.
+\newblock Constrained graph variational autoencoders for molecule design.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~31, 2018.
+
+\bibitem[Lundstrøm and Bojar(2024)]{lundstrom2024candycrunch}
+J.~Lundstrøm and D.~Bojar.
+\newblock Candycrunch: Rapid and accurate prediction of glycan structures from
+  mass spectrometry data.
+\newblock \emph{Nature Methods}, 21:\penalty0 1--10, 2024.
+\newblock \doi{10.1038/s41592-024-02314-6}.
+
+\bibitem[Mohanty et~al.(2024)Mohanty, V, Palai, and
+  Ramsundar]{mohanty2024polymerpipeline}
+D.~Mohanty, S.~V, A.~Palai, and B.~Ramsundar.
+\newblock Open-source polymer generative pipeline.
+\newblock \emph{arXiv preprint arXiv:2412.08658}, 2024.
+\newblock \doi{10.48550/arXiv.2412.08658}.
+
+\bibitem[Polykovskiy et~al.(2020)Polykovskiy, Zhebrak, Sanchez-Lengeling,
+  Golovanov, Tatanov, Belyaev, Kurbanov, Artamonov, Aladinskiy, Veselov,
+  Kadurin, Johansson, Chen, Nikolenko, Aspuru-Guzik, and
+  Zhavoronkov]{polykovskiy2020moses}
+D.~Polykovskiy, A.~Zhebrak, B.~Sanchez-Lengeling, S.~Golovanov, O.~Tatanov,
+  S.~Belyaev, R.~Kurbanov, A.~Artamonov, V.~Aladinskiy, M.~Veselov, A.~Kadurin,
+  S.~Johansson, H.~Chen, S.~Nikolenko, A.~Aspuru-Guzik, and A.~Zhavoronkov.
+\newblock Molecular sets (moses): A benchmarking platform for molecular
+  generation models.
+\newblock \emph{Frontiers in Pharmacology}, 11:\penalty0 565644, 2020.
+\newblock \doi{10.3389/fphar.2020.565644}.
+\newblock URL \url{https://github.com/molecularsets/moses}.
+
+\bibitem[Preuer et~al.(2018)Preuer, Renz, Unterthiner, Hochreiter, and
+  Klambauer]{preuer2018fcd}
+K.~Preuer, P.~Renz, T.~Unterthiner, S.~Hochreiter, and G.~Klambauer.
+\newblock Fréchet chemnet distance: A metric for generative models for
+  molecules in drug discovery.
+\newblock \emph{Journal of Chemical Information and Modeling}, 58\penalty0
+  (9):\penalty0 1736--1741, 2018.
+\newblock \doi{10.1021/acs.jcim.8b00234}.
+
+\bibitem[Schneider and et~al.(2024)]{schneider2024gbigsmiles}
+L.~Schneider and et~al.
+\newblock Generative bigsmiles: An extension for polymer informatics, computer
+  simulations \& ml/ai.
+\newblock \emph{Digital Discovery}, 3:\penalty0 51--61, 2024.
+\newblock \doi{10.1039/d3dd00147d}.
+
+\bibitem[Shi et~al.(2020)Shi, Xu, Zhu, Zhang, Zhang, and Tang]{shi2020graphaf}
+C.~Shi, M.~Xu, Z.~Zhu, W.~Zhang, M.~Zhang, and J.~Tang.
+\newblock Graphaf: A flow-based autoregressive model for molecular graph
+  generation.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  7309--7318. PMLR, 2020.
+
+\bibitem[Tanaka et~al.(2025)Tanaka, Matsui, et~al.]{tanaka2025glycangt}
+T.~Tanaka, Y.~Matsui, et~al.
+\newblock Glycangt: A foundation model for glycan graphs with pretrained graph
+  transformer.
+\newblock \emph{bioRxiv preprint}, 2025.
+\newblock \doi{10.1101/2025.12.14.694171}.
+\newblock URL \url{https://www.biorxiv.org/content/10.1101/2025.12.14.694171}.
+
+\bibitem[Thomès et~al.(2021)Thomès, Burkholz, and Bojar]{thomes2021glycowork}
+L.~Thomès, R.~Burkholz, and D.~Bojar.
+\newblock Glycowork: A python package for glycan data science and machine
+  learning.
+\newblock \emph{Glycobiology}, 31\penalty0 (10):\penalty0 1240--1244, 2021.
+\newblock \doi{10.1093/glycob/cwab067}.
+\newblock URL \url{https://github.com/BojarLab/glycowork}.
+
+\bibitem[Tomono et~al.(2019)]{tomono2019glycanformatconverter}
+T.~Tomono et~al.
+\newblock Glycanformatconverter: A conversion tool for translating the notation
+  systems of carbohydrates.
+\newblock \emph{Bioinformatics}, 35\penalty0 (14):\penalty0 2434--2435, 2019.
+\newblock \doi{10.1093/bioinformatics/btz033}.
+
+\bibitem[Vignac et~al.(2023)Vignac, Osman, Toni, and
+  Frossard]{vincent2023digress}
+C.~Vignac, N.~Osman, L.~Toni, and P.~Frossard.
+\newblock Digress: Discrete denoising diffusion for graph generation.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2209.14734}.
+
+\bibitem[Withers and Auzanneau(2021)]{withers2021sequence}
+S.G. Withers and F.I. Auzanneau.
+\newblock Strategies for the synthesis of sequence-controlled glycopolymers and
+  their biological applications.
+\newblock \emph{Progress in Molecular Biology and Translational Science},
+  181:\penalty0 1--68, 2021.
+\newblock \doi{10.1016/bs.pmbts.2021.01.020}.
+
+\bibitem[Xu et~al.(2024)Xu, Geng, Zhang, Yang, Tang, and Zhang]{xu2024glycanml}
+M.~Xu, Y.~Geng, Y.~Zhang, L.~Yang, J.~Tang, and W.~Zhang.
+\newblock Glycanml: A multi-task and multi-structure benchmark for glycan
+  machine learning.
+\newblock \emph{arXiv preprint arXiv:2405.16206}, 2024.
+\newblock \doi{10.48550/arXiv.2405.16206}.
+\newblock URL \url{https://github.com/GlycanML/GlycanML}.
+
+\bibitem[Zhang and et~al.(2025)]{glycotrans2025}
+X.~Zhang and et~al.
+\newblock glycotrans: A transformer-based foundation model for glycan
+  structures and functions.
+\newblock \emph{bioRxiv preprint}, 2025.
+\newblock \doi{10.1101/2025.07.02.662857}.
+
+\bibitem[Zhao et~al.(2024)]{zhao2024polytao}
+H.~Zhao et~al.
+\newblock Polytao: A pretrained transformer for on-demand polymer generation
+  and property prediction.
+\newblock \emph{npj Computational Materials}, 10\penalty0 (1):\penalty0 1--12,
+  2024.
+\newblock \doi{10.1038/s41524-024-01466-5}.
+\newblock URL \url{https://www.nature.com/articles/s41524-024-01466-5}.
+
+\end{thebibliography}

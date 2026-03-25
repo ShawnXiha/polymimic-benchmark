@@ -1,0 +1,22 @@
+{
+  "summary": "Computational (in-silico) validation of generated candidates covering memorization, structural faithfulness, and failure modes.",
+  "memorization_audit": {
+    "duplicate_rate": 0.0,
+    "self_retrieval_rate": 0.0,
+    "train_query_overlap_self_hit_rate": 0.0,
+    "note": "Zero memorization detected across all seeds for the family_representation model."
+  },
+  "structural_faithfulness": {
+    "full_model_branch_accuracy": 1.0,
+    "no_branch_variant_branch_accuracy": 0.7253,
+    "note": "Decoupled architecture achieves perfect branch topology match when conditioned, whereas removing the hierarchy degrades fidelity."
+  },
+  "failure_mode_analysis": {
+    "primary_failure": "Utility Calibration (Mass Utility)",
+    "baseline_mass_utility": 0.0946,
+    "ours_mass_utility": 0.0114,
+    "diagnostic_repair_utility": 1.0,
+    "note": "The primary remaining failure mode is fair mass-utility calibration. While diagnostic (privileged) decoding can repair this, it is not a fair deployment-time solution."
+  },
+  "scope_boundary": "These checks are strictly computational/statistical. No biological efficacy or wet-lab validation is implied."
+}
