@@ -1,108 +1,97 @@
-# Polysaccharide-mimicry
+# polymimic-benchmark
 
-Reset baseline for an AI-first polysaccharide-mimicry paper and reproducible repo.
+Reproducible benchmark and reference implementation for constraint-aware generation of polysaccharide-inspired candidates.
 
-## What this repo is now
+Repository: <https://github.com/ShawnXiha/polymimic-benchmark>
 
-This repository is being reset around a narrower and more defensible core:
+## Overview
 
-> **Constraint-aware generation and evaluation of polysaccharide-inspired candidates**.
+This project accompanies the manuscript:
 
-The central technical contribution is a **hierarchical-decoupling architecture** for structural mimicry. This method separates structural constraints (composition, branching) from semantic family features to improve the quality of generated polysaccharide-inspired structures.
+**Hierarchical Decoupling for Constraint-Aware Polysaccharide-Inspired Candidate Generation**
 
-### Hierarchical-Decoupling Architecture
+The repository is organized around a narrow and defensible scope:
 
-The pipeline implements a multi-stage approach to structural mimicry:
+- benchmarked computational generation
+- structural/statistical mimicry rather than biological efficacy
+- reproducible Stage 1-4 experiment artifacts
+- explicit evaluation of controllability, novelty, diversity, and bounded utility
 
-1.  **Structural Base Selection (Stage 2):** Calibrates hard structural constraints (composition, branch count).
-2.  **Hierarchical Refinement (Stage 3):** Introduces family-specific semantic features and motif-aware refinement.
-3.  **Constraint Decoupling (Stage 4):** Ablates individual hierarchies to quantify their contribution.
+The core method is a hierarchical-decoupling generator that separates composition-oriented assignment from topology assembly. The benchmark and artifact package are designed so manuscript claims can be traced back to concrete scripts and result files.
 
-See the [package guide](src/polymimic/README.md) for architectural details and the [scripts guide](scripts/README.md) for execution instructions.
+## What Is In The Repo
 
-## Source-of-truth planning doc
+- [`src/polymimic/`](src/polymimic/README.md): Python package for data handling, baselines, method logic, and evaluation
+- [`scripts/`](scripts/README.md): command-line entry points for dataset preparation and Stage 1-4 runs
+- [`data/`](data/README.md): processed benchmark data, methods notes, and publisher-facing data-package materials
+- [`results/`](results/README.md): canonical outputs for Stage 1 baseline, Stage 2 tuning, Stage 3 method comparison, and Stage 4 ablation
+- [`experiments/`](experiments/README.md): experiment tracking and execution records
+- [`paper.tex`](paper.tex): main manuscript draft
+- [`supplementary.tex`](supplementary.tex): supplementary material draft
 
-- `CODEBASE_GUIDE.md` - code-first map of the repository, data flow, and module ownership
-- `REPO_ASSET_GUIDE.md` - root-level guide for active assets, archival notes, and generated files
-- `ROOT_ARCHIVE_PLAN.md` - staged archive plan for historical planning documents at the repository root
-- `REORG_STATUS.md` - current reorganization status, including what has already moved or been deleted
+High-level repository maps:
 
-- [`reset-roadmap.md`](./reset-roadmap.md) — new master roadmap for repo, paper, experiments, and next actions
+- [`PROJECT_GUIDE.md`](PROJECT_GUIDE.md)
+- [`CODEBASE_GUIDE.md`](CODEBASE_GUIDE.md)
+- [`REPO_ASSET_GUIDE.md`](REPO_ASSET_GUIDE.md)
 
-## Existing materials
+## Benchmark Framing
 
-Older ideation, planning, and experiment notes are kept in the repository as reference material.
-They are **inputs**, not the current source of truth.
+The benchmark evaluates **conditional generation of new polysaccharide-inspired candidates** from structured query cues. Each query exposes canonical fields such as:
 
-## Current repo reality
+- family label
+- composition-derived components
+- branch count
+- length
+- mass
+- motif annotations
 
-- Strong planning/history documents already exist
-- Minimal runnable experiment assets currently exist under `experiments/stage1_baseline/`
-- A production-grade ML/code pipeline has **not** yet been built
+The task is to generate a new candidate that satisfies these cues without simply replaying the query record.
 
-## Near-term build order
+Main reported metrics include:
 
-1. Define the minimal publishable claim
-2. Build data + representation pipeline for polysaccharide-inspired structures
-3. Implement reproducible baselines
-4. Implement one bounded generation method
-5. Generate figures/tables from scripts
-6. Write the paper around regenerated artifacts
+- validity
+- constraint satisfaction
+- target-family controllability
+- novelty
+- diversity
+- mass utility
+- branch accuracy
 
-## Paper assets
+`mass utility` is treated as a bounded secondary utility-oriented metric. The current paper's strongest claims are about controllability and reproducibility, not downstream biological function.
 
-This repo now contains multiple paper-oriented assets:
+## Quick Start
 
-- `paper.tex` — main portable manuscript draft in generic `article` format
-- `supplementary.tex` — supplementary material draft
-- `aaai2026-paper.tex` — AAAI-oriented variant (requires local AAAI style files in repo root)
-- `iclr2026-paper.tex` — ICLR-oriented variant using external style files from:
-  - `/home/qiang/project/foodsci/polysaccharides/PolysaccharideDeNovo/paper_draft/submission/iclr/iclr2026_conference.sty`
-  - `/home/qiang/project/foodsci/polysaccharides/PolysaccharideDeNovo/paper_draft/submission/iclr/iclr2026_conference.bst`
-- `references.bib` — BibTeX bibliography used by all manuscript variants
-
-## Code and project layout
-
-The repository is organized around a small reproducible Python package plus experiment and paper assets:
-
-- `src/polymimic/` — Python package implementing data loading, feature extraction, evaluation, and generation methods
-- `scripts/` — command-line entry points for dataset preparation, experiment stages, and paper builds
-- `data/` — publisher-facing data package plus processed dataset files used by the experiments
-- `results/` — canonical experiment outputs grouped by stage
-- `experiments/` — execution logs, trajectory records, and experiment tracking documents
-- `figures/` — placeholder and manuscript-support figure sources
-- `paper.tex`, `supplementary.tex`, `iclr2026-paper.tex`, `aaai2026-paper.tex` — manuscript variants
-
-More detailed project/file guidance is available in:
-
-- `PROJECT_GUIDE.md`
-- `scripts/README.md`
-- `src/polymimic/README.md`
-- `experiments/README.md`
-- `results/README.md`
-
-## Environment setup
-
-### Install the package in editable mode
+### Environment
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-This installs the local package (`-e .`) and the pinned dependencies exported from `pyproject.toml`.
+Project metadata is defined in [`pyproject.toml`](pyproject.toml). The runtime package name is `polymimic`.
 
-### Development tooling
+### Prepare Data
 
-The project metadata lives in `pyproject.toml`.
+```bash
+python scripts/prepare_dataset.py --source-dir /path/to/GlycoShape
+```
 
-- Runtime package name: `polymimic`
-- Python requirement: `>=3.11`
-- Main dependencies: `numpy`, `pandas`, `scikit-learn`, `networkx`, `pyyaml`
-- Dev tools: `pytest`, `ruff`, `pyright`
+This writes the canonical processed dataset into `data/processed/`.
 
-Typical checks:
+### Run The Benchmark Stages
+
+```bash
+python scripts/run_benchmark.py
+python scripts/run_stage2_tuning.py
+python scripts/run_stage3_method.py
+python scripts/run_stage4_ablation.py
+```
+
+Outputs are written under `results/stage1_baseline/`, `results/stage2_tuning/`, `results/stage3_method/`, and `results/stage4_ablation/`.
+
+### Developer Checks
 
 ```bash
 ruff check .
@@ -110,118 +99,50 @@ pyright
 pytest
 ```
 
-## Running the code pipeline
+## Key Artifacts
 
-### 1. Prepare the dataset
+Representative benchmark summaries live in:
 
-```bash
-python3 scripts/prepare_dataset.py --source-dir /home/qiang/datasets/GlycoShape
+- [`data/results/stage_summary.json`](data/results/stage_summary.json)
+- [`results/stage3_method/stage3_vs_stage2_comparison.jsonl`](results/stage3_method/stage3_vs_stage2_comparison.jsonl)
+- [`results/stage4_ablation/stage4_ablation_comparison.jsonl`](results/stage4_ablation/stage4_ablation_comparison.jsonl)
+- [`results/stage4_ablation/ood_fewshot_summary.json`](results/stage4_ablation/ood_fewshot_summary.json)
+- [`results/stage4_ablation/sanity_audit_stage4.jsonl`](results/stage4_ablation/sanity_audit_stage4.jsonl)
+
+## Manuscript Assets
+
+Main paper assets:
+
+- [`paper.tex`](paper.tex)
+- [`supplementary.tex`](supplementary.tex)
+- [`references.bib`](references.bib)
+
+Submission-oriented wrappers are also included for several venue targets:
+
+- [`Bioinformatics-Advances/`](Bioinformatics-Advances)
+- [`BMC-Bioinformatics/`](BMC-Bioinformatics)
+- [`Journal-of-Cheminformatics/`](Journal-of-Cheminformatics)
+
+## Reproducibility Notes
+
+The repository preserves:
+
+- script-generated splits and result summaries
+- Stage 1-4 experiment outputs
+- audit artifacts for duplication, self-retrieval, and branch sensitivity
+- manuscript and supplementary sources aligned to released JSON/JSONL artifacts
+
+This is intended to function both as a method repository and as a compact benchmark/resource package for future polysaccharide-generation work.
+
+## Citation
+
+If you use this repository, please cite the accompanying manuscript:
+
+```bibtex
+@misc{polymimic_benchmark_2026,
+  title        = {Hierarchical Decoupling for Constraint-Aware Polysaccharide-Inspired Candidate Generation},
+  author       = {Anonymous Authors},
+  year         = {2026},
+  howpublished = {\url{https://github.com/ShawnXiha/polymimic-benchmark}}
+}
 ```
-
-This writes the canonical processed dataset into `data/processed/`:
-
-- `records.jsonl`
-- `train.jsonl`
-- `validation.jsonl`
-- `test.jsonl`
-- `dataset_metadata.json`
-
-### 2. Run Stage 1 baseline benchmark
-
-```bash
-python3 scripts/run_benchmark.py
-```
-
-Outputs are written to `results/stage1_baseline/`.
-
-### 3. Run Stage 2 tuning
-
-```bash
-python3 scripts/run_stage2_tuning.py
-```
-
-Outputs are written to `results/stage2_tuning/`.
-
-### 4. Run Stage 3 proposed method
-
-```bash
-python3 scripts/run_stage3_method.py
-```
-
-Outputs are written to `results/stage3_method/`.
-
-### 5. Run Stage 4 ablation study
-
-```bash
-python3 scripts/run_stage4_ablation.py
-```
-
-Outputs are written to `results/stage4_ablation/`.
-
-## Figure placeholders
-
-Placeholder figure assets live under `figures/`:
-
-- `figures/method-overview-placeholder.tex`
-- `figures/teaser-placeholder.tex`
-- `figures/failure-case-placeholder.tex`
-- `figures/FIGURE_CAPTIONS.md`
-
-### File sources
-
-- The placeholder figure `.tex` files were created in this repo from the validated experiment/story artifacts (`planning/paper-story/paper-plan.md`, `planning/experiments/figure-sketches.md`, `experiments/pipeline-tracker.md`, `memory/experiment-memory.md`).
-- `references.bib` was generated from external literature lookup and then used as the source of truth for manuscript citations.
-- `iclr2026-paper.tex` uses the external ICLR venue files listed above via the build script, rather than copying them into this repo.
-
-## How to use
-
-### Build the portable main paper and supplement
-
-```bash
-./scripts/build_paper.sh
-```
-
-This builds:
-
-- `paper.pdf`
-- `supplementary.pdf`
-
-### Build the ICLR variant
-
-```bash
-./scripts/build_iclr_paper.sh
-```
-
-This script uses the external style files from:
-
-- `/home/qiang/project/foodsci/polysaccharides/PolysaccharideDeNovo/paper_draft/submission/iclr/iclr2026_conference.sty`
-- `/home/qiang/project/foodsci/polysaccharides/PolysaccharideDeNovo/paper_draft/submission/iclr/iclr2026_conference.bst`
-
-and produces:
-
-- `iclr2026-paper.pdf`
-
-### Build placeholder figures
-
-```bash
-cd figures
-latexmk -pdf method-overview-placeholder.tex
-latexmk -pdf teaser-placeholder.tex
-latexmk -pdf failure-case-placeholder.tex
-```
-
-This produces placeholder PDFs that can be swapped into the manuscript later.
-
-## Data package for publishers
-
-The repository now includes a publisher-facing data package under `data/`.
-
-It contains:
-
-- bilingual documentation for raw data, processed data, methods, and results
-- processed dataset files used by the experiments
-- raw data provenance and source inventory
-- analysis method summaries and evaluation protocols
-- result summaries for publication support
-
-See `data/README.md` for details.

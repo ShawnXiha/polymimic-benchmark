@@ -51,7 +51,7 @@ Our contributions are:
 	\item We propose a \textbf{hierarchical-decoupling architecture} that splits composition prediction from topology assembly, improving controllability while leaving fair mass calibration as an open secondary challenge.
 	\item We introduce a reproducible benchmark for polysaccharide-inspired candidate generation with canonical string and graph-aligned representations.
 	\item We define an evaluation suite covering validity, constraint satisfaction, family control, and bounded secondary utility.
-	\item We release a script-regenerated repository supporting end-to-end reproduction of all results.
+	\item We release a script-regenerated repository supporting end-to-end reproduction of all results at \url{https://github.com/ShawnXiha/polymimic-benchmark}.
 \end{itemize}
 
 Our scope is computational candidate generation under structural constraints; we do not claim wet-lab validation or functional mimicry. Within this bounded setting, hierarchical decoupling materially improves controllability relative to matched baselines, while mass-aware decoding is retained only as a diagnostic fallback. Fair mass calibration remains imperfect under the current benchmark, so our conclusions should be read as stronger on controllability than on utility calibration.
@@ -264,7 +264,7 @@ More broadly, the branching ablation demonstrates that flat ablation outcomes sh
 \subsection{Reproducibility}
 \label{sec:reproducibility}
 
-All Stage~1--4 artifacts are script-generated, including dataset preparation, multi-seed benchmark execution, Stage~3 method comparisons, Stage~4 ablation outputs, and experiment logs. We report three-seed summaries for main quantitative comparisons and preserve trajectory records and experiment-memory files for the diagnostic steps that shaped the final benchmark. The paper functions both as a case study in constraint-aware generation and as a \textbf{reproducible benchmark/resource contribution} for future polysaccharide generation research.
+All Stage~1--4 artifacts are script-generated, including dataset preparation, multi-seed benchmark execution, Stage~3 method comparisons, Stage~4 ablation outputs, and experiment logs. We report three-seed summaries for main quantitative comparisons and preserve trajectory records and experiment-memory files for the diagnostic steps that shaped the final benchmark. The code, experiment artifacts, and manuscript sources are available at \url{https://github.com/ShawnXiha/polymimic-benchmark}. The paper functions both as a case study in constraint-aware generation and as a \textbf{reproducible benchmark/resource contribution} for future polysaccharide generation research.
 
 \section{Conclusion}
 \label{sec:conclusion}
