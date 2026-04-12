@@ -17,6 +17,20 @@ def _balanced_brackets(glycan: str) -> bool:
     return glycan.count("[") == glycan.count("]")
 
 
+def topology_depth(glycan: str) -> int:
+    """Return the maximum square-bracket nesting depth in a glycan-like string."""
+
+    depth = 0
+    max_depth = 0
+    for char in glycan:
+        if char == "[":
+            depth += 1
+            max_depth = max(max_depth, depth)
+        elif char == "]":
+            depth = max(0, depth - 1)
+    return max_depth
+
+
 def validity_score(candidate_glycan: str) -> float:
     """Return 1 when the candidate string is non-empty and bracket-balanced."""
 
@@ -59,6 +73,12 @@ def mass_accuracy(query_mass: float, candidate_mass: float) -> float:
 
 def branch_count_accuracy(query_branch: int, candidate_branch: int) -> float:
     return 1.0 / (1.0 + abs(query_branch - candidate_branch))
+
+
+def topology_depth_accuracy(query_glycan: str, candidate_glycan: str) -> float:
+    return 1.0 / (
+        1.0 + abs(topology_depth(query_glycan) - topology_depth(candidate_glycan))
+    )
 
 
 def _column_mean_as_float(group: pd.DataFrame, column: str) -> float:
@@ -110,6 +130,10 @@ def evaluate_predictions(
                     row_int(query, "branch_count"),
                     row_int(candidate, "branch_count"),
                 ),
+                "topology_depth_accuracy": topology_depth_accuracy(
+                    row_string(query, "canonical_glycan"),
+                    row_string(candidate, "canonical_glycan"),
+                ),
                 "is_self_retrieval": 1.0
                 if prediction.query_id == prediction.candidate_id
                 else 0.0,
@@ -131,6 +155,7 @@ def summarize_metrics(prediction_metrics: pd.DataFrame) -> pd.DataFrame:
                 "target_family",
                 "mass_utility",
                 "branch_accuracy",
+                "topology_depth_accuracy",
                 "diversity",
                 "self_retrieval_rate",
             ]
@@ -148,6 +173,9 @@ def summarize_metrics(prediction_metrics: pd.DataFrame) -> pd.DataFrame:
                 "target_family": _column_mean_as_float(group, "target_family"),
                 "mass_utility": _column_mean_as_float(group, "mass_utility"),
                 "branch_accuracy": _column_mean_as_float(group, "branch_accuracy"),
+                "topology_depth_accuracy": _column_mean_as_float(
+                    group, "topology_depth_accuracy"
+                ),
                 "diversity": diversity_score(
                     group["candidate_id"].astype(str).tolist()
                 ),
@@ -170,6 +198,7 @@ def summarize_family_control(prediction_metrics: pd.DataFrame) -> pd.DataFrame:
         "constraint_satisfaction",
         "mass_utility",
         "branch_accuracy",
+        "topology_depth_accuracy",
         "diversity",
         "dominant_candidate_family",
         "dominant_family_rate",
@@ -204,6 +233,9 @@ def summarize_family_control(prediction_metrics: pd.DataFrame) -> pd.DataFrame:
                 ),
                 "mass_utility": _column_mean_as_float(group, "mass_utility"),
                 "branch_accuracy": _column_mean_as_float(group, "branch_accuracy"),
+                "topology_depth_accuracy": _column_mean_as_float(
+                    group, "topology_depth_accuracy"
+                ),
                 "diversity": diversity_score(
                     group["candidate_id"].astype(str).tolist()
                 ),
@@ -240,6 +272,9 @@ def build_sanity_audit(
             ((1.0 - group["mass_utility"].astype(float)) > 0.20).mean()
         )
         branch_accuracy = _column_mean_as_float(group, "branch_accuracy")
+        topology_depth_accuracy_value = _column_mean_as_float(
+            group, "topology_depth_accuracy"
+        )
         overlap_self_hits = float(
             group[
                 group["query_id"].astype(str).isin(overlap)
@@ -275,6 +310,11 @@ def build_sanity_audit(
                     "method": str(method),
                     "check": "branch_accuracy",
                     "value": branch_accuracy,
+                },
+                {
+                    "method": str(method),
+                    "check": "topology_depth_accuracy",
+                    "value": topology_depth_accuracy_value,
                 },
                 {
                     "method": str(method),
@@ -314,6 +354,7 @@ def compare_method_to_baseline(
         "target_family",
         "mass_utility",
         "branch_accuracy",
+        "topology_depth_accuracy",
         "diversity",
         "self_retrieval_rate",
     ]

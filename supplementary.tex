@@ -26,7 +26,7 @@
 
 \section{Implementation Details}
 
-The main paper provides evidence for the \textbf{hierarchical-decoupling architecture}; this document expands on benchmark construction, memorization auditing, and the staged rationale for decoupling. Consistent with the main paper, we use \method\ to refer to our final hierarchical-decoupling model and \baseline\ for the strongest tuned retrieval-based comparison.
+The main paper provides evidence for the \textbf{hierarchical-decoupling architecture}; this document expands on benchmark construction, memorization auditing, and the staged rationale for decoupling. Consistent with the main paper, we use \method\ to refer to our final hierarchical-decoupling heuristic generator and \baseline\ for the strongest tuned retrieval-based comparison.
 
 The project is implemented as a reproducible repository with script-generated artifacts for dataset preparation, baseline execution, Stage~2 tuning, Stage~3 method comparison, and Stage~4 ablation analysis. The public repository is available at \url{https://github.com/ShawnXiha/polymimic-benchmark}.
 
@@ -57,7 +57,7 @@ The benchmark design aims to reduce three risks: duplicate inflation, family lea
 
 Table~\ref{tab:supp-dataset-summary} shows that the benchmark is small enough to audit carefully, but large enough to support multi-seed benchmarking and bounded low-support-family transfer-stress analysis. This scale is appropriate for the paper's claim: we are introducing a reproducible constraint-aware benchmark and case study.
 
-The split protocol is sample-level, script-generated, and fixed across all reported methods. The low-support-family summaries reported in the main paper come from a canonical artifact derived from \texttt{family\_control\_stage4.jsonl}: one slice with \texttt{n\_queries} $\leq 2$ and one slice with \texttt{n\_queries} $\leq 5$. These slices are reported as transfer-stress summaries rather than as a full held-out-family retraining protocol.
+The split protocol is script-generated and family-partitioned in the released pipeline: train, validation, and test artifacts contain disjoint family labels, with 584/182/117 records respectively. The reported Stage~1--4 experiments use the fixed validation artifact as the benchmark query set, while the test artifact is retained as a held-out data artifact for future protocol extensions. The low-support-family summaries reported in the main paper come from a canonical artifact derived from \texttt{family\_control\_stage4.jsonl}: one slice with \texttt{n\_queries} $\leq 2$ and one slice with \texttt{n\_queries} $\leq 5$. These slices are reported as transfer-stress summaries rather than as a full held-out-family retraining protocol.
 
 \begin{table}[t]
 	\centering
@@ -78,17 +78,21 @@ The split protocol is sample-level, script-generated, and fixed across all repor
 
 The transition to hierarchical decoupling was driven by the ``Mass Utility'' failure mode. Coupled generators often fail to satisfy composition constraints while maintaining structural control, suggesting that learning a joint distribution over composition and topology is suboptimal for polysaccharides.
 
-Decoupling into (1) composition prediction and (2) topology assembly isolates mass-relevant attributes from branching patterns. Main-paper ablations confirm this is a functional necessity for controllability. Supplementary sanity-audit values (Table~\ref{tab:supp-sanity}) further show that while structural control is improved, utility trade-offs remain, framing decoupling as a structural-control solution.
+Decoupling into (1) composition-conditioned assignment and (2) topology assembly isolates mass-relevant attributes from branching patterns. Main-paper ablations confirm this is a functional necessity for controllability. Supplementary sanity-audit values (Table~\ref{tab:supp-sanity}) further show that while structural control is improved, utility trade-offs remain, framing decoupling as a structural-control solution.
+
+\section{Algorithmic Mapping to Code}
+
+The final \method\ implementation is a transparent heuristic generator rather than a trained composition-prediction model. The code path is \texttt{FamilyRepresentationGenerator.generate\_one}: it reads fair query-side structural fields, builds an ordered token list from the target family and components, resolves branch conditioning, renders a bracketed glycan-like candidate string, and recomputes candidate features for evaluation. The privileged mass-query diagnostic differs only in mass assignment and is not part of the fair method claim.
 
 \section{Task Interface Clarification}
 
-The benchmark task is \emph{conditional candidate generation}. For each held-out query record, the model is given the structural conditioning fields stored in the canonical JSONL representation: family label, composition-derived components, branch count, length, mass, and motif annotations. The model must then generate a new candidate structure that satisfies those cues without replaying the original query entry.
+The benchmark task is \emph{conditional candidate generation}. For each held-out query record, fair generator variants are given structural conditioning fields stored in the canonical JSONL representation: family label, composition-derived components, branch count, length, and motif annotations. Target mass is retained in the record for secondary evaluation and for the explicitly privileged \texttt{family\_representation\_mass\_query} diagnostic, but it is not a fair inference-time input to the main generator. The method must then generate a new candidate structure that satisfies the fair conditioning cues without replaying the original query entry.
 
-This distinction matters for interpreting the metrics. \textit{Target-family controllability} evaluates whether the generated candidate lands in the requested family. \textit{Constraint satisfaction} evaluates agreement with the benchmark's requested structural cues. \textit{Novelty}, self-retrieval, and overlap-audit metrics ensure that high control is not achieved by simply returning the query or replaying the training library.
+This distinction matters for interpreting the metrics. \textit{Target-family controllability} evaluates whether the generated candidate lands in the requested family. \textit{Constraint satisfaction} evaluates agreement with the benchmark's requested structural cues. \textit{Mass utility} evaluates agreement with the held-out query mass as a secondary utility-oriented target, not as a fair conditioning field. \textit{Novelty}, self-retrieval, and overlap-audit metrics ensure that high control is not achieved by simply returning the query or replaying the training library.
 
 \section{Validator Sanity Study}
 
-The validation and audit pipeline records duplicate rate, self-retrieval rate, family target rate, high mass error rate, branch accuracy, and train-query overlap self-hit rate for each method and seed. Here, \textit{duplicate rate} captures exact output repetition, \textit{self-retrieval rate} captures whether a method simply returns the query record, and \textit{high mass error rate} captures mass calibration failures under the benchmark's own thresholds. Table~\ref{tab:supp-sanity} summarizes representative sanity-audit values from the Stage~4 evaluation of \method\ and its baselines.
+The validation and audit pipeline records duplicate rate, self-retrieval rate, family target rate, high mass error rate, branch accuracy, and train-query overlap self-hit rate for each method and seed. Here, \textit{validity} is a lightweight string-validity check based on non-empty, bracket-balanced outputs; it is not full glycan-grammar validation. \textit{Duplicate rate} captures exact output repetition, \textit{self-retrieval rate} captures whether a method simply returns the query record, and \textit{high mass error rate} captures mass calibration failures under the benchmark's own thresholds. Table~\ref{tab:supp-sanity} summarizes representative sanity-audit values from the Stage~4 evaluation of \method\ and its baselines.
 
 \begin{table}[t]
 	\centering
@@ -124,9 +128,15 @@ The initial Stage~4 result suggested that removing branch conditioning had no ef
 \begin{equation}
 	\text{branch\_accuracy} = \frac{1}{1 + |\text{query branch count} - \text{candidate branch count}|},
 \end{equation}
-the hidden difference became measurable: the full \method\ model remained at branch accuracy $1.0$, while the no-branch variant dropped to $0.7253$.
+the hidden difference became measurable: the full \method\ variant remained at branch accuracy $1.0$, while the no-branch variant dropped to $0.7253$.
 
 This shows that a flat ablation is not always negative evidence against a component. Sometimes the missing element is not the mechanism, but the measurement.
+
+\section{Masked-Field Diagnostic}
+
+To make the relationship between conditioning fields and headline metrics more auditable, we add a masked-field diagnostic to the Stage~4 pipeline. The diagnostic hides one fair query-side field from the generator while preserving the original query record for evaluation. It writes four additional artifacts: \texttt{masked\_field\_prediction\_metrics\_stage4.jsonl}, \texttt{masked\_field\_seed\_summary\_stage4.jsonl}, \texttt{masked\_field\_stability\_summary\_stage4.jsonl}, and \texttt{masked\_field\_comparison\_stage4.jsonl}.
+
+The diagnostic confirms that the reported gains depend on the intended conditioning channels. Masking components reduces constraint satisfaction from $0.8690$ to $0.4957$. Masking branch count reduces branch accuracy from $1.0000$ to $0.7059$ and topology-depth accuracy from $0.9615$ to $0.7427$. Masking family removes target-family controllability ($0.6978$ to $0.0000$). These masked-field summaries are not presented as a full OOD protocol; they are reviewer-facing stress tests that expose which fields drive each metric.
 
 \section{Failure Case Analysis}
 
@@ -172,6 +182,45 @@ Table~\ref{tab:supp-stage3vstage2} gives a compact comparison between the tuned 
 		Target family           & $+0.0000$                         & \best{$+0.6978$} \\
 		Mass utility            & $-0.0823$                         & $-0.0832$        \\
 		Diversity               & $+0.4267$                         & $+0.4267$        \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[t]
+	\centering
+	\caption{Seed-stability summary for the two main comparable methods. Values are mean $\pm$ standard deviation over seeds $(7,13,29)$ from \texttt{results/stage4\_ablation/stability\_summary\_stage4.jsonl}.}
+	\label{tab:supp-seed-stability}
+	\scriptsize
+	\begin{tabular}{lcc}
+		\toprule
+		Metric & \baseline & \method \\
+		\midrule
+		Constraint satisfaction & $0.6056 \pm 0.0010$ & \best{$0.8690 \pm 0.0000$} \\
+		Target family           & $0.0000 \pm 0.0000$ & \best{$0.6978 \pm 0.0000$} \\
+		Mass utility            & \best{$0.0946 \pm 0.0028$} & $0.0114 \pm 0.0000$ \\
+		Branch accuracy         & $0.8694 \pm 0.0011$ & \best{$1.0000 \pm 0.0000$} \\
+		Topology-depth accuracy & $0.9075 \pm 0.0013$ & \best{$0.9615 \pm 0.0000$} \\
+		Diversity               & $0.5733 \pm 0.0026$ & \best{$1.0000 \pm 0.0000$} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[t]
+	\centering
+	\caption{Artifact map for headline manuscript claims. These filenames are the source of the main and supplementary numerical summaries.}
+	\label{tab:supp-artifact-map}
+	\scriptsize
+	\begin{tabular}{p{0.34\linewidth}p{0.54\linewidth}}
+		\toprule
+		Claim or table group & Source artifact \\
+		\midrule
+		Main benchmark table & \texttt{results/stage4\_ablation/stability\_summary\_stage4.jsonl} \\
+		Stage 3 vs Stage 2 deltas & \texttt{results/stage3\_method/stage3\_vs\_stage2\_comparison.jsonl} \\
+		Stage 4 ablation deltas & \texttt{results/stage4\_ablation/stage4\_ablation\_comparison.jsonl} \\
+		Masked-field diagnostic & \texttt{results/stage4\_ablation/masked\_field\_comparison\_stage4.jsonl} \\
+		Low-support family slices & \texttt{results/stage4\_ablation/ood\_fewshot\_summary.json} \\
+		Memorization and leakage audit & \texttt{results/stage4\_ablation/sanity\_audit\_stage4.jsonl} \\
+		Publisher-facing summary & \texttt{data/results/stage\_summary.json} \\
 		\bottomrule
 	\end{tabular}
 \end{table}

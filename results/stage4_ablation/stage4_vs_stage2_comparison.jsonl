@@ -4,6 +4,7 @@
 {"metric":"target_family","candidate_method":"family_aware_prototype","baseline_method":"constraint_aware","candidate_mean":0.0,"baseline_mean":0.0,"delta":0.0}
 {"metric":"mass_utility","candidate_method":"family_aware_prototype","baseline_method":"constraint_aware","candidate_mean":0.0123381157,"baseline_mean":0.0946193898,"delta":-0.0822812741}
 {"metric":"branch_accuracy","candidate_method":"family_aware_prototype","baseline_method":"constraint_aware","candidate_mean":0.6766178266,"baseline_mean":0.8693528694,"delta":-0.1927350427}
+{"metric":"topology_depth_accuracy","candidate_method":"family_aware_prototype","baseline_method":"constraint_aware","candidate_mean":0.7533577534,"baseline_mean":0.9075091575,"delta":-0.1541514042}
 {"metric":"diversity","candidate_method":"family_aware_prototype","baseline_method":"constraint_aware","candidate_mean":1.0,"baseline_mean":0.5732600733,"delta":0.4267399267}
 {"metric":"self_retrieval_rate","candidate_method":"family_aware_prototype","baseline_method":"constraint_aware","candidate_mean":0.0,"baseline_mean":0.0,"delta":0.0}
 {"metric":"validity","candidate_method":"family_representation","baseline_method":"constraint_aware","candidate_mean":1.0,"baseline_mean":1.0,"delta":0.0}
@@ -12,6 +13,7 @@
 {"metric":"target_family","candidate_method":"family_representation","baseline_method":"constraint_aware","candidate_mean":0.6978021978,"baseline_mean":0.0,"delta":0.6978021978}
 {"metric":"mass_utility","candidate_method":"family_representation","baseline_method":"constraint_aware","candidate_mean":0.0113702748,"baseline_mean":0.0946193898,"delta":-0.0832491151}
 {"metric":"branch_accuracy","candidate_method":"family_representation","baseline_method":"constraint_aware","candidate_mean":1.0,"baseline_mean":0.8693528694,"delta":0.1306471306}
+{"metric":"topology_depth_accuracy","candidate_method":"family_representation","baseline_method":"constraint_aware","candidate_mean":0.9615384615,"baseline_mean":0.9075091575,"delta":0.054029304}
 {"metric":"diversity","candidate_method":"family_representation","baseline_method":"constraint_aware","candidate_mean":1.0,"baseline_mean":0.5732600733,"delta":0.4267399267}
 {"metric":"self_retrieval_rate","candidate_method":"family_representation","baseline_method":"constraint_aware","candidate_mean":0.0,"baseline_mean":0.0,"delta":0.0}
 {"metric":"validity","candidate_method":"family_representation_no_family","baseline_method":"constraint_aware","candidate_mean":1.0,"baseline_mean":1.0,"delta":0.0}
@@ -20,6 +22,7 @@
 {"metric":"target_family","candidate_method":"family_representation_no_family","baseline_method":"constraint_aware","candidate_mean":0.0036630037,"baseline_mean":0.0,"delta":0.0036630037}
 {"metric":"mass_utility","candidate_method":"family_representation_no_family","baseline_method":"constraint_aware","candidate_mean":0.0113702748,"baseline_mean":0.0946193898,"delta":-0.0832491151}
 {"metric":"branch_accuracy","candidate_method":"family_representation_no_family","baseline_method":"constraint_aware","candidate_mean":0.9680708181,"baseline_mean":0.8693528694,"delta":0.0987179487}
+{"metric":"topology_depth_accuracy","candidate_method":"family_representation_no_family","baseline_method":"constraint_aware","candidate_mean":0.9523809524,"baseline_mean":0.9075091575,"delta":0.0448717949}
 {"metric":"diversity","candidate_method":"family_representation_no_family","baseline_method":"constraint_aware","candidate_mean":1.0,"baseline_mean":0.5732600733,"delta":0.4267399267}
 {"metric":"self_retrieval_rate","candidate_method":"family_representation_no_family","baseline_method":"constraint_aware","candidate_mean":0.0,"baseline_mean":0.0,"delta":0.0}
 {"metric":"validity","candidate_method":"family_representation_no_branch","baseline_method":"constraint_aware","candidate_mean":1.0,"baseline_mean":1.0,"delta":0.0}
@@ -28,6 +31,7 @@
 {"metric":"target_family","candidate_method":"family_representation_no_branch","baseline_method":"constraint_aware","candidate_mean":0.6978021978,"baseline_mean":0.0,"delta":0.6978021978}
 {"metric":"mass_utility","candidate_method":"family_representation_no_branch","baseline_method":"constraint_aware","candidate_mean":0.0113702748,"baseline_mean":0.0946193898,"delta":-0.0832491151}
 {"metric":"branch_accuracy","candidate_method":"family_representation_no_branch","baseline_method":"constraint_aware","candidate_mean":0.7252747253,"baseline_mean":0.8693528694,"delta":-0.1440781441}
+{"metric":"topology_depth_accuracy","candidate_method":"family_representation_no_branch","baseline_method":"constraint_aware","candidate_mean":0.8379120879,"baseline_mean":0.9075091575,"delta":-0.0695970696}
 {"metric":"diversity","candidate_method":"family_representation_no_branch","baseline_method":"constraint_aware","candidate_mean":1.0,"baseline_mean":0.5732600733,"delta":0.4267399267}
 {"metric":"self_retrieval_rate","candidate_method":"family_representation_no_branch","baseline_method":"constraint_aware","candidate_mean":0.0,"baseline_mean":0.0,"delta":0.0}
 {"metric":"validity","candidate_method":"family_representation_mass_query","baseline_method":"constraint_aware","candidate_mean":1.0,"baseline_mean":1.0,"delta":0.0}
@@ -36,5 +40,6 @@
 {"metric":"target_family","candidate_method":"family_representation_mass_query","baseline_method":"constraint_aware","candidate_mean":0.6978021978,"baseline_mean":0.0,"delta":0.6978021978}
 {"metric":"mass_utility","candidate_method":"family_representation_mass_query","baseline_method":"constraint_aware","candidate_mean":1.0,"baseline_mean":0.0946193898,"delta":0.9053806102}
 {"metric":"branch_accuracy","candidate_method":"family_representation_mass_query","baseline_method":"constraint_aware","candidate_mean":1.0,"baseline_mean":0.8693528694,"delta":0.1306471306}
+{"metric":"topology_depth_accuracy","candidate_method":"family_representation_mass_query","baseline_method":"constraint_aware","candidate_mean":0.9615384615,"baseline_mean":0.9075091575,"delta":0.054029304}
 {"metric":"diversity","candidate_method":"family_representation_mass_query","baseline_method":"constraint_aware","candidate_mean":1.0,"baseline_mean":0.5732600733,"delta":0.4267399267}
 {"metric":"self_retrieval_rate","candidate_method":"family_representation_mass_query","baseline_method":"constraint_aware","candidate_mean":0.0,"baseline_mean":0.0,"delta":0.0}

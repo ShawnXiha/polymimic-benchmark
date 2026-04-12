@@ -10,6 +10,7 @@ __pycache__/
 .DS_Store
 .opencode/
 .sisyphus/
+.omx/
 
 # LaTeX intermediate files
 *.aux
@@ -38,6 +39,11 @@ pdflatex*.fls
 
 # Tool-generated large intermediate outputs
 large_tool_results/
+
+# Presentation preview / validation scratch files
+presentations/*_thumbnails*.jpg
+presentations/*_thumbnails*.png
+presentations/thumb_tmp/
 
 # Large raw data archives / regenerated intermediates
 data/raw/*.zip

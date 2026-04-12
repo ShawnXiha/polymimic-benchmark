@@ -87,6 +87,8 @@ def aggregate_seed_summaries(seed_summary: pd.DataFrame) -> pd.DataFrame:
         "novelty",
         "target_family",
         "mass_utility",
+        "branch_accuracy",
+        "topology_depth_accuracy",
         "diversity",
         "self_retrieval_rate",
     ]
@@ -486,6 +488,8 @@ def run_stage4_ablation(
     stage4_summary_frames: list[pd.DataFrame] = []
     stage4_family_frames: list[pd.DataFrame] = []
     stage4_sanity_frames: list[pd.DataFrame] = []
+    masked_prediction_frames: list[pd.DataFrame] = []
+    masked_summary_frames: list[pd.DataFrame] = []
 
     for seed in seeds:
         family_aware_generator = FamilyAwarePrototypeGenerator(
@@ -583,6 +587,32 @@ def run_stage4_ablation(
                 )
             )
 
+        for mask_name in ["no_components", "no_branch", "no_family"]:
+            masked_queries = mask_query_records(query_records, mask_name)
+            masked_generator = FamilyRepresentationGenerator(
+                train_records,
+                seed=int(seed),
+                config=FamilyRepresentationConfig(
+                    method_name=f"family_representation_mask_{mask_name}"
+                ),
+            )
+            masked_predictions = [
+                masked_generator.generate_one(query)
+                for _, query in masked_queries.iterrows()
+            ]
+            masked_metrics = evaluate_predictions(
+                masked_predictions,
+                query_records,
+                train_records,
+            )
+            masked_metrics["seed"] = int(seed)
+            masked_metrics["mask"] = mask_name
+            masked_prediction_frames.append(masked_metrics)
+
+            masked_summary = summarize_metrics(masked_metrics)
+            masked_summary["mask"] = mask_name
+            masked_summary_frames.append(_summary_with_seed(masked_summary, int(seed)))
+
     prediction_detail = pd.concat(
         [prediction_detail, *stage4_prediction_frames],
         ignore_index=True,
@@ -600,6 +630,17 @@ def run_stage4_ablation(
         ignore_index=True,
     )
     stability_summary = aggregate_seed_summaries(seed_summary)
+    masked_prediction_detail = (
+        pd.concat(masked_prediction_frames, ignore_index=True)
+        if masked_prediction_frames
+        else pd.DataFrame()
+    )
+    masked_seed_summary = (
+        pd.concat(masked_summary_frames, ignore_index=True)
+        if masked_summary_frames
+        else pd.DataFrame()
+    )
+    masked_stability_summary = aggregate_seed_summaries(masked_seed_summary)
 
     comparison_frames = [
         compare_method_to_baseline(
@@ -622,6 +663,20 @@ def run_stage4_ablation(
         if method_name != ablation_reference
     ]
     ablation_comparison = pd.concat(ablation_comparison_frames, ignore_index=True)
+    masked_methods = [
+        "family_representation_mask_no_components",
+        "family_representation_mask_no_branch",
+        "family_representation_mask_no_family",
+    ]
+    masked_comparison_frames = [
+        compare_method_to_baseline(
+            pd.concat([seed_summary, masked_seed_summary], ignore_index=True),
+            candidate_method=method_name,
+            baseline_method="family_representation",
+        )
+        for method_name in masked_methods
+    ]
+    masked_comparison = pd.concat(masked_comparison_frames, ignore_index=True)
 
     output_dir.mkdir(parents=True, exist_ok=True)
     paths = {
@@ -632,6 +687,12 @@ def run_stage4_ablation(
         "sanity_audit": output_dir / "sanity_audit_stage4.jsonl",
         "comparison": output_dir / "stage4_vs_stage2_comparison.jsonl",
         "ablation_comparison": output_dir / "stage4_ablation_comparison.jsonl",
+        "masked_prediction_detail": output_dir
+        / "masked_field_prediction_metrics_stage4.jsonl",
+        "masked_seed_summary": output_dir / "masked_field_seed_summary_stage4.jsonl",
+        "masked_stability_summary": output_dir
+        / "masked_field_stability_summary_stage4.jsonl",
+        "masked_comparison": output_dir / "masked_field_comparison_stage4.jsonl",
     }
 
     prediction_detail.to_json(paths["prediction_detail"], orient="records", lines=True)
@@ -643,6 +704,16 @@ def run_stage4_ablation(
     ablation_comparison.to_json(
         paths["ablation_comparison"], orient="records", lines=True
     )
+    masked_prediction_detail.to_json(
+        paths["masked_prediction_detail"], orient="records", lines=True
+    )
+    masked_seed_summary.to_json(
+        paths["masked_seed_summary"], orient="records", lines=True
+    )
+    masked_stability_summary.to_json(
+        paths["masked_stability_summary"], orient="records", lines=True
+    )
+    masked_comparison.to_json(paths["masked_comparison"], orient="records", lines=True)
     return paths
 
 
@@ -650,6 +721,24 @@ def load_jsonl(path: Path) -> pd.DataFrame:
     """Load a JSONL artifact into a DataFrame."""
 
     return pd.read_json(path, lines=True)
+
+
+def mask_query_records(query_records: pd.DataFrame, mask_name: str) -> pd.DataFrame:
+    """Hide one conditioning field while preserving query ids for evaluation."""
+
+    masked = query_records.copy(deep=True)
+    if mask_name == "no_components":
+        masked["components"] = [{} for _ in range(len(masked))]
+    elif mask_name == "no_branch":
+        masked["branch_count"] = 0
+    elif mask_name == "no_family":
+        masked["family"] = "unknown"
+    else:
+        raise ValueError(
+            "Unsupported mask_name "
+            f"{mask_name!r}; expected no_components, no_branch, or no_family"
+        )
+    return masked
 
 
 def run_benchmark(

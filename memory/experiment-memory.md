@@ -111,6 +111,35 @@ Total Cycles: 7
   - Why it worked: It exposed two presentation-level risks early: overstating low-support-family slices as held-out-family evaluation, and visually mixing incomparable literature metrics into the main benchmark table.
   - Reuse trigger: Before submission, audit each headline claim against the concrete JSON/JSONL artifact that supports it and downgrade wording whenever the artifact is narrower than the convenient summary phrase.
 
+- **2026-04-12 - Treat protocol contradictions as P0 before more polish**
+  - Strategy: When a review finds contradictions in task interface or privileged-information availability, fix those before adding experiments or polishing prose.
+  - Why it matters: In this project, `mass` was described both as an inference-time query field and as privileged target-side information for a diagnostic variant. That contradiction is more dangerous than imperfect wording because it undermines the benchmark protocol.
+  - Reuse trigger: If a manuscript includes any diagnostic ceiling or unfair variant, explicitly state which fields are available to fair methods, which are evaluation-only, and which are privileged diagnostics.
+  - Applied: P0 wording now treats target mass as evaluation-only for fair methods and as privileged only for `family_representation_mass_query`.
+
+- **2026-04-12 - Match validation wording to actual validators**
+  - Strategy: If the code only checks non-empty strings and balanced brackets, call it lightweight string validity rather than structural legality.
+  - Why it matters: Overstating validators creates reviewer distrust because the validation claim sounds stronger than the implemented metric.
+  - Reuse trigger: Before submission, inspect the implementation behind every `validity`, `legality`, or `plausibility` phrase and match manuscript wording to the exact checked condition.
+
+- **2026-04-12 - Match method nouns to code reality**
+  - Strategy: Avoid method terms like `prediction`, `learned`, or `model` unless the released implementation actually performs that operation. Prefer `assignment`, `conditioning`, `rendering`, or `heuristic generator` when the code is deterministic and query-conditioned.
+  - Why it matters: The current implementation is better defended as transparent hierarchical heuristic generation than as a trained composition-prediction model.
+  - Reuse trigger: Before submission, map every method-stage noun in the paper to a concrete function or class in `src/`; downgrade wording if the code path is simpler than the term implies.
+  - Applied: P1 reworded the manuscript around `composition-conditioned assignment`, added an algorithmic specification mapped to `FamilyRepresentationGenerator.generate_one`, and documented the method as a transparent heuristic renderer.
+
+- **2026-04-12 - Add non-circular evaluation when generator inputs overlap metrics**
+  - Strategy: If generation consumes the same fields used by headline metrics, add masked-field or independent-parser evaluation to build trust.
+  - Why it matters: The current controllability gains are strong but vulnerable because family/components/branch are both conditioning signals and metric targets.
+  - Reuse trigger: For controlled-generation benchmarks, always include at least one diagnostic where a scored field is hidden from the generator or measured by an independent metric.
+  - Applied: P2 added Stage 4 masked-field diagnostics (`no_components`, `no_branch`, `no_family`) evaluated against the original query records, plus `topology_depth_accuracy` as a topology-sensitive metric beyond branch count.
+
+- **2026-04-12 - Put uncertainty and artifact paths next to headline numbers**
+  - Strategy: Main tables should expose seed variability, while supplement should map each headline claim to exact artifact filenames.
+  - Why it matters: Reviewer trust improves when result stability and artifact traceability are visible without hunting through the repository.
+  - Reuse trigger: Before submission, any table using multi-seed results should report mean ± std or point to a stability table, and every major claim should have a JSON/JSONL source path.
+  - Applied: P3 updated `paper.tex` main table to mean ± std and added supplement seed-stability plus artifact-map tables.
+
 - **2026-03-24 — Branch-sensitive metrics for topological blind spots**
   - Strategy: Add explicit topological metrics (like `branch_accuracy`) separate from token-based composition metrics.
   - Why it worked: It exposed changes in the generator that were invisible to composition-only metrics, allowing the `no_branch` ablation to be falsified correctly (0.7253 vs 1.0000).

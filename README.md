@@ -37,13 +37,12 @@ High-level repository maps:
 
 ## Benchmark Framing
 
-The benchmark evaluates **conditional generation of new polysaccharide-inspired candidates** from structured query cues. Each query exposes canonical fields such as:
+The benchmark evaluates **conditional generation of new polysaccharide-inspired candidates** from structured query cues. Fair generator variants condition on fields such as:
 
 - family label
 - composition-derived components
 - branch count
 - length
-- mass
 - motif annotations
 
 The task is to generate a new candidate that satisfies these cues without simply replaying the query record.
@@ -58,7 +57,7 @@ Main reported metrics include:
 - mass utility
 - branch accuracy
 
-`mass utility` is treated as a bounded secondary utility-oriented metric. The current paper's strongest claims are about controllability and reproducibility, not downstream biological function.
+`mass utility` is treated as a bounded secondary utility-oriented evaluation metric. Query-side mass is not a fair inference-time conditioning signal for the main method; the mass-query variant is retained only as a privileged diagnostic ceiling. The current paper's strongest claims are about controllability and reproducibility, not downstream biological function.
 
 ## Quick Start
 
@@ -106,6 +105,7 @@ Representative benchmark summaries live in:
 - [`data/results/stage_summary.json`](data/results/stage_summary.json)
 - [`results/stage3_method/stage3_vs_stage2_comparison.jsonl`](results/stage3_method/stage3_vs_stage2_comparison.jsonl)
 - [`results/stage4_ablation/stage4_ablation_comparison.jsonl`](results/stage4_ablation/stage4_ablation_comparison.jsonl)
+- [`results/stage4_ablation/masked_field_comparison_stage4.jsonl`](results/stage4_ablation/masked_field_comparison_stage4.jsonl)
 - [`results/stage4_ablation/ood_fewshot_summary.json`](results/stage4_ablation/ood_fewshot_summary.json)
 - [`results/stage4_ablation/sanity_audit_stage4.jsonl`](results/stage4_ablation/sanity_audit_stage4.jsonl)
 
@@ -116,6 +116,12 @@ Main paper assets:
 - [`paper.tex`](paper.tex)
 - [`supplementary.tex`](supplementary.tex)
 - [`references.bib`](references.bib)
+
+Public-facing presentation assets:
+
+- [`presentations/polymimic_public_talk_zh.pptx`](presentations/polymimic_public_talk_zh.pptx): Chinese slide deck for a broad, non-specialist academic audience
+- [`presentations/polymimic_public_talk_script_zh.md`](presentations/polymimic_public_talk_script_zh.md): slide-by-slide Chinese speaking script
+- [`presentations/generate_public_talk_zh.py`](presentations/generate_public_talk_zh.py): reproducible generator for the Chinese public-talk deck
 
 Submission-oriented wrappers are also included for several venue targets:
 

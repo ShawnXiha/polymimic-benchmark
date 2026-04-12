@@ -6,7 +6,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from polymimic.eval.benchmark import run_stage4_ablation
+from polymimic.eval.benchmark import mask_query_records, run_stage4_ablation
+from polymimic.eval.metrics import topology_depth, topology_depth_accuracy
 from polymimic.models.constraint_method import (
     FamilyRepresentationConfig,
     FamilyRepresentationGenerator,
@@ -160,6 +161,32 @@ def test_mass_query_ablation_uses_query_mass() -> None:
     assert query_mass == 145.0
 
 
+def test_mask_query_records_hides_only_requested_field() -> None:
+    """Masked-field diagnostics should preserve query ids for evaluation."""
+
+    query_records = _build_query_records()
+
+    no_components = mask_query_records(query_records, "no_components")
+    no_branch = mask_query_records(query_records, "no_branch")
+    no_family = mask_query_records(query_records, "no_family")
+
+    assert no_components.loc[0, "record_id"] == "Q1"
+    assert no_components.loc[0, "components"] == {}
+    assert no_components.loc[0, "family"] == "GalNAc+GlcNAc"
+    assert no_branch.loc[0, "branch_count"] == 0
+    assert no_branch.loc[0, "family"] == "GalNAc+GlcNAc"
+    assert no_family.loc[0, "family"] == "unknown"
+    assert no_family.loc[0, "components"] == {"GalNAc": 1, "GlcNAc": 2}
+
+
+def test_topology_depth_accuracy_uses_nested_branch_structure() -> None:
+    """Topology depth should detect nesting beyond branch-count equality."""
+
+    assert topology_depth("A[B[C]]") == 2
+    assert topology_depth("A[B][C]") == 1
+    assert topology_depth_accuracy("A[B[C]]", "A[B][C]") == 0.5
+
+
 def test_stage4_ablation_runner_writes_comparison_artifacts(tmp_path: Path) -> None:
     """The ablation runner should emit the expected output bundle."""
 
@@ -181,6 +208,8 @@ def test_stage4_ablation_runner_writes_comparison_artifacts(tmp_path: Path) -> N
 
     seed_summary = pd.read_json(output_paths["seed_summary"], lines=True)
     ablation_comparison = pd.read_json(output_paths["ablation_comparison"], lines=True)
+    masked_summary = pd.read_json(output_paths["masked_seed_summary"], lines=True)
+    masked_comparison = pd.read_json(output_paths["masked_comparison"], lines=True)
 
     expected_methods = {
         "constraint_aware",
@@ -199,6 +228,14 @@ def test_stage4_ablation_runner_writes_comparison_artifacts(tmp_path: Path) -> N
         "family_representation_no_family",
         "family_representation_no_branch",
         "family_representation_mass_query",
+    }
+    assert {
+        "family_representation_mask_no_components",
+        "family_representation_mask_no_branch",
+        "family_representation_mask_no_family",
+    }.issubset(set(masked_summary["method"].astype(str).tolist()))
+    assert set(masked_comparison["baseline_method"].astype(str).tolist()) == {
+        "family_representation"
     }
 
 
@@ -230,3 +267,4 @@ def test_stage4_branch_ablation_becomes_visible_in_branch_accuracy(
 
     assert float(full_row["branch_accuracy"]) == 1.0
     assert float(no_branch_row["branch_accuracy"]) == 0.5
+    assert "topology_depth_accuracy" in seed_summary.columns

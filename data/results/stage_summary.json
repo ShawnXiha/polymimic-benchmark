@@ -69,7 +69,8 @@
         "target_family_delta": -0.6941391941
       },
       "no_branch": {
-        "branch_accuracy_delta": -0.2747252747
+        "branch_accuracy_delta": -0.2747252747,
+        "topology_depth_accuracy_delta": -0.1236263736
       },
       "family_aware_prototype": {
         "constraint_satisfaction_delta": -0.6516666772,
@@ -78,6 +79,21 @@
       "mass_query": {
         "mass_utility_delta": 0.9886297252,
         "note": "diagnostic-only because it uses privileged query mass"
+      }
+    },
+    "masked_field_diagnostics": {
+      "comparison_file": "results/stage4_ablation/masked_field_comparison_stage4.jsonl",
+      "mask_no_components": {
+        "constraint_satisfaction": 0.4956647062,
+        "delta_vs_full": -0.3733391075
+      },
+      "mask_no_branch": {
+        "branch_accuracy": 0.7058608059,
+        "topology_depth_accuracy": 0.7426739927
+      },
+      "mask_no_family": {
+        "target_family": 0.0,
+        "delta_vs_full": -0.6978021978
       }
     },
     "interpretation": "Family conditioning is essential for the Stage 3 gain, and branch-sensitive evaluation confirms branch conditioning matters."
